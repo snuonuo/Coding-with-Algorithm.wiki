@@ -10,4 +10,4 @@ Welcome to the LeetCode wiki!
 [第 362 场周赛](https://leetcode.cn/contest/weekly-contest-362/)
 [第 361 场周赛](https://leetcode.cn/contest/weekly-contest-361/)
 [第 112 场双周赛](https://leetcode.cn/contest/biweekly-contest-112/)
-[https://leetcode.cn/contest/weekly-contest-360/](第 360 场周赛)
+[第 360 场周赛](https://leetcode.cn/contest/weekly-contest-360/)
