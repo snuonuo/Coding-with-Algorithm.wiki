@@ -24,8 +24,6 @@ Welcome to the LeetCode wiki!
 
 ## [第 114 场双周赛](https://leetcode.cn/contest/biweekly-contest-114/)
 
-**[2870. 使数组为空的最少操作次数](https://leetcode.cn/problems/minimum-number-of-operations-to-make-array-empty/)：**
-
 **[2871. 将数组分割成最多数目的子数组](https://leetcode.cn/problems/split-array-into-maximum-number-of-subarrays/)**
 
 **[2872. 可以被 K 整除连通块的最大数目](https://leetcode.cn/problems/maximum-number-of-k-divisible-components/)**
