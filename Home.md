@@ -1,6 +1,6 @@
 Welcome to the LeetCode wiki!
 
-# [第 367 场周赛](https://leetcode.cn/contest/weekly-contest-367/)
+## [第 367 场周赛](https://leetcode.cn/contest/weekly-contest-367/)
 
 [第 115 场双周赛](https://leetcode.cn/contest/biweekly-contest-115/)
 
