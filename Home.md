@@ -7,7 +7,7 @@ Welcome to the LeetCode wiki!
 
 [2906. 构造乘积矩阵](https://leetcode.cn/problems/construct-product-matrix/)：前后缀分解
 
-**## [第 115 场双周赛](https://leetcode.cn/contest/biweekly-contest-115/)**
+## [第 115 场双周赛](https://leetcode.cn/contest/biweekly-contest-115/)
 
 
 ## [第 366 场周赛](https://leetcode.cn/contest/weekly-contest-366/)
@@ -36,9 +36,9 @@ Welcome to the LeetCode wiki!
 
 [2867. 统计树中的合法路径数目](https://leetcode.cn/problems/count-valid-paths-in-a-tree/)：树dp+计数问题
 
-**## [第 363 场周赛](https://leetcode.cn/contest/weekly-contest-363/)**
+## [第 363 场周赛](https://leetcode.cn/contest/weekly-contest-363/)
 
-**## [第 113 场双周赛](https://leetcode.cn/contest/biweekly-contest-113/)**
+## [第 113 场双周赛](https://leetcode.cn/contest/biweekly-contest-113/)
 
 ## [第 362 场周赛](https://leetcode.cn/contest/weekly-contest-362/)
 
