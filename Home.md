@@ -9,7 +9,7 @@ Welcome to the LeetCode wiki!
 
 ## [第 115 场双周赛](https://leetcode.cn/contest/biweekly-contest-115/)
 
-[2902. 和带限制的子多重集合的数目](https://leetcode.cn/problems/count-of-sub-multisets-with-bounded-sum/description/)
+[2902. 和带限制的子多重集合的数目](https://leetcode.cn/problems/count-of-sub-multisets-with-bounded-sum/description/)：多重背包+优化
 
 ## [第 366 场周赛](https://leetcode.cn/contest/weekly-contest-366/)
 
