@@ -2,7 +2,7 @@
 
 |   题目  | 题解  |  代码|
 |  ----  | ----  |----|
-| [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/)  |  |
+| [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/)  | 1. 简单的记忆化搜索/ 2. 矩阵快速幂|
 |   | |
 
 
