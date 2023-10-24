@@ -5,6 +5,9 @@
 | [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/)  | 1. 简单的记忆化搜索 <br> 2. 矩阵快速幂 | [两种算法的题解](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/solutions/2494390/ji-yi-hua-sou-suo-ju-zhen-kuai-su-mi-by-no6aj/) |
 | [1137. 第 N 个泰波那契数](https://leetcode.cn/problems/n-th-tribonacci-number/submissions/476436105/) | 简单的记忆化搜索 |
 | [97. 交错字符串](https://leetcode.cn/problems/interleaving-string/description/) | 记忆化搜索，经典的在两个字符串上DP | [代码](https://leetcode.cn/problems/interleaving-string/solutions/2495857/dpji-yi-hua-sou-suo-by-shen-nuo-you-o8rg/) |
+| [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式 |还没有好好的写题解官方题解就不错 |
+
+
 
 
 线性DP
