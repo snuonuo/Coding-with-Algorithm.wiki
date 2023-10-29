@@ -6,7 +6,7 @@ Welcome to the LeetCode wiki!
 
 第二题：简单的分类讨论
 
-[第三题：有限制条件的序列DP选或不选的问题(https://leetcode.cn/problems/minimum-increment-operations-to-make-array-beautiful/)
+[第三题：有限制条件的序列DP选或不选的问题](https://leetcode.cn/problems/minimum-increment-operations-to-make-array-beautiful/)
 
 [第四题：树形DP](https://leetcode.cn/problems/maximum-points-after-collecting-coins-from-all-nodes/)
 
