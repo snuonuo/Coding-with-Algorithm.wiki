@@ -1,5 +1,11 @@
 Welcome to the LeetCode wiki!
 
+## [第 369 场周赛](https://leetcode.cn/contest/weekly-contest-369/)
+第一题：简单的统计二进制位
+第二题：简单的分类讨论
+[第三题：有限制条件的序列DP](https://leetcode.cn/problems/minimum-increment-operations-to-make-array-beautiful/)
+[第四题：树形DP](https://leetcode.cn/problems/maximum-points-after-collecting-coins-from-all-nodes/)
+
 ## [第 367 场周赛](https://leetcode.cn/contest/weekly-contest-367/)
 
 [2905. 找出满足差值条件的下标 II](https://leetcode.cn/problems/find-indices-with-index-and-value-difference-ii/)
