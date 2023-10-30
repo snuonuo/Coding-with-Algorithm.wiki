@@ -19,7 +19,7 @@
 |[978. 最长湍流子数组](https://leetcode-cn.com/problems/longest-turbulent-subarray/) | | |
 |[799. 香槟塔](https://leetcode.cn/problems/champagne-tower/) | | |
 |[808. 分汤](https://leetcode.cn/problems/soup-servings/) | 有意思的概率DP，从上到下和从下到上两种思考方式| |
-|[[688. 骑士在棋盘上的概率](https://leetcode.cn/problems/knight-probability-in-chessboard/)](https://leetcode.cn/problems/knight-probability-in-chessboard/description/) |经典的记忆化搜索/有步数限制的棋盘上DP | |
+|[688. 骑士在棋盘上的概率](https://leetcode.cn/problems/knight-probability-in-chessboard/description/) [576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|经典的记忆化搜索/有步数限制的棋盘上DP | |
 | | | |
 | | | |
 
