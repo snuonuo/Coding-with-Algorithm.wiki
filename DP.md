@@ -20,7 +20,7 @@
 |[799. 香槟塔](https://leetcode.cn/problems/champagne-tower/) | | |
 |[808. 分汤](https://leetcode.cn/problems/soup-servings/) | 有意思的概率DP，从上到下和从下到上两种思考方式| |
 |[688. 骑士在棋盘上的概率](https://leetcode.cn/problems/knight-probability-in-chessboard/description/) <br> [576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|经典的记忆化搜索/有步数限制的棋盘上DP | |
-| | | |
+|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/) <br> [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/) | 子序列问题：选或不选的经典题目 | |
 | | | |
 
 
