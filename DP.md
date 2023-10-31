@@ -13,13 +13,13 @@
 | [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/) <br>  [1137. 第 N 个泰波那契数](https://leetcode.cn/problems/n-th-tribonacci-number/submissions/476436105/) <br> [45. 跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) <br> [LCP 07. 传递信息](https://leetcode-cn.com/problems/chuan-di-xin-xi/) | 1. 简单的记忆化搜索 <br> 2. 矩阵快速幂 <br> 3.线性DP经典模板 | [两种算法的题解](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/solutions/2494390/ji-yi-hua-sou-suo-ju-zhen-kuai-su-mi-by-no6aj/) |
 | [97. 交错字符串](https://leetcode.cn/problems/interleaving-string/description/) | 记忆化搜索，经典的在两个字符串上DP | [代码](https://leetcode.cn/problems/interleaving-string/solutions/2495857/dpji-yi-hua-sou-suo-by-shen-nuo-you-o8rg/) |
 |[剑指 Offer II 003. 前 n 个数字二进制中 1 的个数](https://leetcode.cn/problems/w3tCBm/) | | |
-|[剑指 Offer 42. 连续子数组的最大和](https://leetcode-cn.com/problems/lian-xu-zi-shu-zu-de-zui-da-he-lcof/) | | |
+|[剑指 Offer 42. 连续子数组的最大和](https://leetcode-cn.com/problems/lian-xu-zi-shu-zu-de-zui-da-he-lcof/) <br> [467. 环绕字符串中唯一的子字符串](https://leetcode.cn/problems/unique-substrings-in-wraparound-string/) |经典统计子串问题：不是按照下标的顺序的逻辑组织DP状态，按照结尾字母是什么 | |
 |[978. 最长湍流子数组](https://leetcode-cn.com/problems/longest-turbulent-subarray/) | | |
 |[799. 香槟塔](https://leetcode.cn/problems/champagne-tower/) | | |
 |[808. 分汤](https://leetcode.cn/problems/soup-servings/) | 有意思的概率DP，从上到下和从下到上两种思考方式| |
 |[688. 骑士在棋盘上的概率](https://leetcode.cn/problems/knight-probability-in-chessboard/description/) <br> [576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|经典的记忆化搜索/有步数限制的棋盘上DP | |
 |[198. 打家劫舍](https://leetcode.cn/problems/house-robber/) <br> [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/) | 经典选子序列问题：每个位置选或不选 | |
-|[467. 环绕字符串中唯一的子字符串](https://leetcode.cn/problems/unique-substrings-in-wraparound-string/) |经典统计子串问题：不是按照下标的顺序的逻辑组织DP状态，按照结尾字母是什么 | |
+| | | |
 |[650. 只有两个键的键盘](https://leetcode.cn/problems/2-keys-keyboard/) |使用因数进行状态转移的经典DP | |
 |[91. 解码方法](https://leetcode.cn/problems/decode-ways/)| 分情况进行转移->转移方程不止一种按条件选择| |
 
