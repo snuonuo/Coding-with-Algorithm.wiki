@@ -3,7 +3,7 @@
 | 题目 | 题解 | 代码 |
 |  ----  | ----  | ---- |
 | [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/) <br>  [1137. 第 N 个泰波那契数](https://leetcode.cn/problems/n-th-tribonacci-number/submissions/476436105/) | 1. 简单的记忆化搜索 <br> 2. 矩阵快速幂 <br> 3.线性DP经典模板 | [两种算法的题解](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/solutions/2494390/ji-yi-hua-sou-suo-ju-zhen-kuai-su-mi-by-no6aj/) |
-| [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式 |还没有好好的写题解官方题解就不错 |
+
 | [464. 我能赢吗](https://leetcode.cn/problems/can-i-win/description/) <br> [913. 猫和老鼠](https://leetcode.cn/problems/cat-and-mouse/description/)<br>[1728. 猫和老鼠 II](https://leetcode.cn/problems/cat-and-mouse-ii/description/) | 1.记忆化搜索 2.博弈论 | [题解](https://leetcode.cn/problems/can-i-win/solutions/2497390/ji-yi-hua-sou-suo-dpbo-yi-lun-by-shen-nu-8uxt/) <br> [官方题解](https://leetcode.cn/problems/cat-and-mouse/solutions/1190205/mao-he-lao-shu-by-leetcode-solution-444x/)->朴素的写法已经超时了，要用toposort后面再回来写,猫和老II也是用拓扑排序实现的后面再写| 
 
 
@@ -29,6 +29,10 @@
 ## 序列DP
 
 ## 区间DP
+| 题目 | 题解 | 代码链接 |
+|---|---|---|
+| [678. 有效的括号字符串](https://leetcode.cn/problems/valid-parenthesis-string/description/) | 关于括号匹配的问题 | |
+| [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式 |还没有好好的写题解官方题解就不错 |
 
 ## 状压DP
 
