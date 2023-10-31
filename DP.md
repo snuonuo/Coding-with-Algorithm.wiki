@@ -21,6 +21,7 @@
 |[198. 打家劫舍](https://leetcode.cn/problems/house-robber/) <br> [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/) | 经典选子序列问题：每个位置选或不选 | |
 |[650. 只有两个键的键盘](https://leetcode.cn/problems/2-keys-keyboard/) |使用因数进行状态转移的经典DP | |
 |[91. 解码方法](https://leetcode.cn/problems/decode-ways/)| 分情况进行转移->转移方程不止一种按条件选择| |
+|[467. 环绕字符串中唯一的子字符串](https://leetcode.cn/problems/unique-substrings-in-wraparound-string/) |不是按照下标的顺序的逻辑组织DP状态，按照结尾字母是什么 | |
 
 
 ## 背包DP
