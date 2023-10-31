@@ -10,7 +10,7 @@
 
 | 题目 | 题解 | 代码 |
 |  ----  | ----  | ---- |
-| [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/) <br>  [1137. 第 N 个泰波那契数](https://leetcode.cn/problems/n-th-tribonacci-number/submissions/476436105/) [45. 跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/)| 1. 简单的记忆化搜索 <br> 2. 矩阵快速幂 <br> 3.线性DP经典模板 | [两种算法的题解](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/solutions/2494390/ji-yi-hua-sou-suo-ju-zhen-kuai-su-mi-by-no6aj/) |
+| [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/) <br>  [1137. 第 N 个泰波那契数](https://leetcode.cn/problems/n-th-tribonacci-number/submissions/476436105/) <br> [45. 跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/)| 1. 简单的记忆化搜索 <br> 2. 矩阵快速幂 <br> 3.线性DP经典模板 | [两种算法的题解](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/solutions/2494390/ji-yi-hua-sou-suo-ju-zhen-kuai-su-mi-by-no6aj/) |
 | [97. 交错字符串](https://leetcode.cn/problems/interleaving-string/description/) | 记忆化搜索，经典的在两个字符串上DP | [代码](https://leetcode.cn/problems/interleaving-string/solutions/2495857/dpji-yi-hua-sou-suo-by-shen-nuo-you-o8rg/) |
 |[LCP 07. 传递信息](https://leetcode-cn.com/problems/chuan-di-xin-xi/) | | |
 |[剑指 Offer II 003. 前 n 个数字二进制中 1 的个数](https://leetcode.cn/problems/w3tCBm/) | | |
