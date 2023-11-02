@@ -23,6 +23,7 @@
 |[650. 只有两个键的键盘](https://leetcode.cn/problems/2-keys-keyboard/) |使用因数进行状态转移的经典DP | |
 |[91. 解码方法](https://leetcode.cn/problems/decode-ways/)| 分情况进行转移->转移方程不止一种按条件选择| |
 | [1218. 最长定差子序列](https://leetcode.cn/problems/longest-arithmetic-subsequence-of-given-difference/) | DP+哈希记录状态 ||
+|[1668. 最大重复子字符串](https://leetcode.cn/problems/maximum-repeating-substring/)| 经典的转移方程，字符串上的DP+字符串哈希优化||
 
 
 
