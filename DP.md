@@ -24,13 +24,11 @@
 |[91. 解码方法](https://leetcode.cn/problems/decode-ways/)| 分情况进行转移->转移方程不止一种按条件选择| |
 | [1218. 最长定差子序列](https://leetcode.cn/problems/longest-arithmetic-subsequence-of-given-difference/) <br> [873. 最长的斐波那契子序列的长度](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/)| DP+哈希记录状态 ||
 |[1668. 最大重复子字符串](https://leetcode.cn/problems/maximum-repeating-substring/)| 经典的转移方程，字符串上的DP+字符串哈希优化||
-|[673. 最长递增子序列的个数](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/) <br> [646. 最长数对链](https://leetcode.cn/problems/maximum-length-of-pair-chain/)|LIS+重置计数 <br> 二维LIS + 为什么对是因为按a排序[a, b]计算f[a]的时候，所有的f[x]其中[x,b]中b<a都已经算好了满足无后效性||
+|[673. 最长递增子序列的个数](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/) <br> [646. 最长数对链](https://leetcode.cn/problems/maximum-length-of-pair-chain/) <br> [368. 最大整除子集](https://leetcode.cn/problems/largest-divisible-subset/)|LIS+重置计数 <br> 二维LIS + 为什么对是因为按a排序[a, b]计算f[a]的时候，所有的f[x]其中[x,b]中b<a都已经算好了满足无后效性 <br> LIS变形题||
 
 
 
 ## 背包DP
-
-## 序列DP
 
 ## 区间DP
 | 题目 | 题解 | 代码链接 |
