@@ -24,7 +24,7 @@
 |[91. 解码方法](https://leetcode.cn/problems/decode-ways/)| 分情况进行转移->转移方程不止一种按条件选择| |
 | [1218. 最长定差子序列](https://leetcode.cn/problems/longest-arithmetic-subsequence-of-given-difference/) <br> [873. 最长的斐波那契子序列的长度](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/)| DP+哈希记录状态 ||
 |[1668. 最大重复子字符串](https://leetcode.cn/problems/maximum-repeating-substring/)| 经典的转移方程，字符串上的DP+字符串哈希优化||
-|[673. 最长递增子序列的个数](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/) <br><br> [646. 最长数对链](https://leetcode.cn/problems/maximum-length-of-pair-chain/) <br> [368. 最大整除子集](https://leetcode.cn/problems/largest-divisible-subset/) <br> [334. 递增的三元子序列](https://leetcode.cn/problems/increasing-triplet-subsequence/) <br> [354. 俄罗斯套娃信封问题](https://leetcode.cn/problems/russian-doll-envelopes/)|LIS+重置计数 <br> 二维LIS + 为什么对是因为按a排序[a, b]计算f[a]的时候，所有的f[x]其中[x,b]中b<a都已经算好了满足无后效性 <br> LIS变形题 <br> O(nlogn)的做法或者固定长度的LIS使用O(n)的做法 <br> 二维LIS||
+|[673. 最长递增子序列的个数](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/) <br> [646. 最长数对链](https://leetcode.cn/problems/maximum-length-of-pair-chain/) <br><br> [368. 最大整除子集](https://leetcode.cn/problems/largest-divisible-subset/) <br> [334. 递增的三元子序列](https://leetcode.cn/problems/increasing-triplet-subsequence/) <br> [354. 俄罗斯套娃信封问题](https://leetcode.cn/problems/russian-doll-envelopes/)|LIS+重置计数 <br> 二维LIS + 为什么对是因为按a排序[a, b]计算f[a]的时候，所有的f[x]其中[x,b]中b<a都已经算好了满足无后效性 <br> LIS变形题 <br> O(nlogn)的做法或者固定长度的LIS使用O(n)的做法 <br> 二维LIS||
 |[139. 单词拆分](https://leetcode.cn/problems/word-break/)|与字符串算法相结合（哈希表，tire树）||
 
 
