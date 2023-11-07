@@ -48,5 +48,5 @@
 ## 树形DP
 | 题目 | 题解 | 代码链接 |
 |---|---|---|
-| | | |
-| | | |
+|[124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) |当前节点作为最高的点统计答案 | |
+|[310. 最小高度树](https://leetcode.cn/problems/minimum-height-trees/) | | |
