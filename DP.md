@@ -50,4 +50,4 @@
 |---|---|---|
 |[124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) <br> [2246. 相邻字符不同的最长路径](https://leetcode.cn/problems/longest-path-with-different-adjacent-characters/)|当前节点作为最高的点统计答案,然后选其中一条链向上传递 | |
 |[310. 最小高度树](https://leetcode.cn/problems/minimum-height-trees/) | | |
-|[834. 树中距离之和](https://leetcode.cn/problems/sum-of-distances-in-tree/)| 经典换根DP，推出换根式子是关键||
+|[834. 树中距离之和](https://leetcode.cn/problems/sum-of-distances-in-tree/)| 经典换根DP:从父亲的答案和子树的数量计算转移过来，要首先dfs预处理子树数量||
