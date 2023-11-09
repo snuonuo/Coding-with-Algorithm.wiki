@@ -44,7 +44,9 @@
 |---|---|---|
 |[926. 将字符串翻转到单调递增](https://leetcode.cn/problems/flip-string-to-monotone-increasing/)| f(i, 0)表示将这一位改为0，f(i,1)表示将这位改为1，然后再转移，经典的状态机思考模型||
 ## 数位DP
-
+| 题目 | 题解 | 代码链接 |
+|---|---|---|
+|[902. 最大为 N 的数字组合](https://leetcode.cn/problems/numbers-at-most-n-given-digit-set/) | | |
 ## 树形DP
 | 题目 | 题解 | 代码链接 |
 |---|---|---|
