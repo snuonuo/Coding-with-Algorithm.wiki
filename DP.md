@@ -47,8 +47,7 @@
 | 题目 | 题解 | 代码链接 |
 |---|---|---|
 |[902. 最大为 N 的数字组合](https://leetcode.cn/problems/numbers-at-most-n-given-digit-set/) | | |
-|[233. 数字 1 的个数](https://leetcode.cn/problems/number-of-digit-one/)|||
-|[面试题 17.06. 2出现的次数](https://leetcode.cn/problems/number-of-2s-in-range-lcci/)|||
+|[233. 数字 1 的个数](https://leetcode.cn/problems/number-of-digit-one/) <br> [面试题 17.06. 2出现的次数](https://leetcode.cn/problems/number-of-2s-in-range-lcci/)|||
 |[600. 不含连续1的非负整数](https://leetcode.cn/problems/non-negative-integers-without-consecutive-ones/)|||
 |[788. 旋转数字](https://leetcode.cn/problems/rotated-digits/)|||
 ## 树形DP
