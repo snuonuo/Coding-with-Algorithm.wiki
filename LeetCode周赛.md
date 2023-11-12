@@ -1,4 +1,14 @@
 Welcome to the LeetCode wiki!
+## [第 371 场周赛](https://leetcode.cn/contest/weekly-contest-371/)
+
+第一题：简单枚举 
+
+第二题：排序题
+
+第三题：思维题：求最小操作数
+
+[第四题：Tire或者字符串hash](https://leetcode.cn/problems/maximum-strong-pair-xor-ii/description/)
+
 ## [第 370 场周赛](https://leetcode.cn/contest/weekly-contest-370/)
 
 第一题：简单判断题 
