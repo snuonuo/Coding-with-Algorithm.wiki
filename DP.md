@@ -42,7 +42,13 @@
 ## 状态机DP
 | 题目 | 题解 | 代码链接 |
 |---|---|---|
+|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/)|经典题||
+|[LCR 091. 粉刷房子](https://leetcode.cn/problems/JEj789/)|经典题||
 |[926. 将字符串翻转到单调递增](https://leetcode.cn/problems/flip-string-to-monotone-increasing/)| f(i, 0)表示将这一位改为0，f(i,1)表示将这位改为1，然后再转移，经典的状态机思考模型||
+|[552. 学生出勤记录 II](https://leetcode.cn/problems/student-attendance-record-ii/)|dp[长度，A 的数量，结尾连续 L 的数量]||
+|[790. 多米诺和托米诺平铺](https://leetcode.cn/problems/domino-and-tromino-tiling/)|在序列的基础上每个位置有特殊的状态，他可以由前面的序列状态转移过来||
+|[801. 使序列递增的最小交换次数](https://leetcode.cn/problems/minimum-swaps-to-make-sequences-increasing/)|在两个数组上状态机dp, 考虑好限制条件就好了||
+
 ## 数位DP
 | 题目 | 题解 | 代码链接 |
 |---|---|---|
