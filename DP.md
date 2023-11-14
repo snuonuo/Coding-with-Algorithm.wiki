@@ -38,6 +38,14 @@
 | [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式 |还没有好好的写题解官方题解就不错 |
 
 ## 状压DP
+| 题目 | 题解 | 代码链接 |
+|---|---|---|
+|[526. 优美的排列](https://leetcode.cn/problems/beautiful-arrangement/)|简单的状压DP（更像是二进制记录状态的DFS），用二进制位来代表选过的数字||
+|[691. 贴纸拼词](https://leetcode.cn/problems/stickers-to-spell-word/)|经典又有意思的状压DP||
+||||
+||||
+
+
 
 ## 状态机DP
 | 题目 | 题解 | 代码链接 |
