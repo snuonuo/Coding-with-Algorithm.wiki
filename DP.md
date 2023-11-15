@@ -42,7 +42,7 @@
 |---|---|---|
 |[526. 优美的排列](https://leetcode.cn/problems/beautiful-arrangement/)|简单的状压DP（更像是二进制记录状态的DFS），用二进制位来代表选过的数字||
 |[691. 贴纸拼词](https://leetcode.cn/problems/stickers-to-spell-word/)|经典又有意思的状压DP||
-||||
+|[847. 访问所有节点的最短路径](https://leetcode.cn/problems/shortest-path-visiting-all-nodes/) <br> [943. 最短超级串](https://leetcode.cn/problems/find-the-shortest-superstring/)|旅行商问题变形-访问到所有点 <br> 旅行商问题变形-接单词并处理最后的母串||
 ||||
 
 
