@@ -1,8 +1,3 @@
-## 记忆化搜索
-
-| 题目 | 题解 | 代码 |
-|  ----  | ----  | ---- |
-| [464. 我能赢吗](https://leetcode.cn/problems/can-i-win/description/) <br> [913. 猫和老鼠](https://leetcode.cn/problems/cat-and-mouse/description/)<br>[1728. 猫和老鼠 II](https://leetcode.cn/problems/cat-and-mouse-ii/description/) | 1.记忆化搜索 2.博弈论 | [题解](https://leetcode.cn/problems/can-i-win/solutions/2497390/ji-yi-hua-sou-suo-dpbo-yi-lun-by-shen-nu-8uxt/) <br> [官方题解](https://leetcode.cn/problems/cat-and-mouse/solutions/1190205/mao-he-lao-shu-by-leetcode-solution-444x/)->朴素的写法已经超时了，要用toposort后面再回来写,猫和老II也是用拓扑排序实现的后面再写| 
 
 
 
@@ -71,3 +66,9 @@
 |[124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) <br> [2246. 相邻字符不同的最长路径](https://leetcode.cn/problems/longest-path-with-different-adjacent-characters/)|当前节点作为最高的点统计答案,然后选其中一条链向上传递 | |
 |[310. 最小高度树](https://leetcode.cn/problems/minimum-height-trees/) | | |
 |[834. 树中距离之和](https://leetcode.cn/problems/sum-of-distances-in-tree/)| 经典换根DP:从父亲的答案和子树的数量计算转移过来，要首先dfs预处理子树数量||
+
+
+## 博弈论DP
+| 题目 | 题解 | 代码 |
+|  ----  | ----  | ---- |
+| [464. 我能赢吗](https://leetcode.cn/problems/can-i-win/description/) <br> [913. 猫和老鼠](https://leetcode.cn/problems/cat-and-mouse/description/)<br>[1728. 猫和老鼠 II](https://leetcode.cn/problems/cat-and-mouse-ii/description/) | 1.记忆化搜索 2.博弈论 | [题解](https://leetcode.cn/problems/can-i-win/solutions/2497390/ji-yi-hua-sou-suo-dpbo-yi-lun-by-shen-nu-8uxt/) <br> [官方题解](https://leetcode.cn/problems/cat-and-mouse/solutions/1190205/mao-he-lao-shu-by-leetcode-solution-444x/)->朴素的写法已经超时了，要用toposort后面再回来写,猫和老II也是用拓扑排序实现的后面再写| 
