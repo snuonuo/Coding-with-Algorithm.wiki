@@ -32,6 +32,7 @@
 | [678. 有效的括号字符串](https://leetcode.cn/problems/valid-parenthesis-string/description/) | 关于括号匹配的问题 | 
 | [516. 最长回文子序列](https://leetcode.cn/problems/longest-palindromic-subsequence/)| 回文子序列 |
 | [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式|
+| [96. 不同的二叉搜索树](https://leetcode.cn/problems/unique-binary-search-trees/) | 区间DP: 卡特兰数 |
 
 ## 状压DP
 | 题目 | 题解 |
@@ -61,6 +62,7 @@
 |[233. 数字 1 的个数](https://leetcode.cn/problems/number-of-digit-one/) <br> [面试题 17.06. 2出现的次数](https://leetcode.cn/problems/number-of-2s-in-range-lcci/)|||
 |[600. 不含连续1的非负整数](https://leetcode.cn/problems/non-negative-integers-without-consecutive-ones/)|||
 |[788. 旋转数字](https://leetcode.cn/problems/rotated-digits/)|||
+
 ## 树形DP
 | 题目 | 题解 | 代码链接 |
 |---|---|---|
