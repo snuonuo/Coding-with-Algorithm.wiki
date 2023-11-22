@@ -27,18 +27,19 @@
 ## 背包DP
 
 ## 区间DP
-| 题目 | 题解 | 代码链接 |
-|---|---|---|
-| [678. 有效的括号字符串](https://leetcode.cn/problems/valid-parenthesis-string/description/) | 关于括号匹配的问题 | |
-| [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式 |还没有好好的写题解官方题解就不错 |
+| 题目 | 题解 | 
+|---|---|
+| [678. 有效的括号字符串](https://leetcode.cn/problems/valid-parenthesis-string/description/) | 关于括号匹配的问题 | 
+| [516. 最长回文子序列](https://leetcode.cn/problems/longest-palindromic-subsequence/)| 回文子序列 |
+| [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式|
 
 ## 状压DP
-| 题目 | 题解 | 代码链接 |
-|---|---|---|
-|[526. 优美的排列](https://leetcode.cn/problems/beautiful-arrangement/)|简单的状压DP（更像是二进制记录状态的DFS），用二进制位来代表选过的数字||
-|[691. 贴纸拼词](https://leetcode.cn/problems/stickers-to-spell-word/)|经典又有意思的状压DP||
-|[847. 访问所有节点的最短路径](https://leetcode.cn/problems/shortest-path-visiting-all-nodes/) <br> [943. 最短超级串](https://leetcode.cn/problems/find-the-shortest-superstring/)|旅行商问题变形-访问到所有点 <br> 旅行商问题变形-接单词并处理最后的母串||
-||||
+| 题目 | 题解 |
+|---|---|
+|[526. 优美的排列](https://leetcode.cn/problems/beautiful-arrangement/)|简单的状压DP（更像是二进制记录状态的DFS），用二进制位来代表选过的数字|
+|[691. 贴纸拼词](https://leetcode.cn/problems/stickers-to-spell-word/)|经典又有意思的状压DP|
+|[847. 访问所有节点的最短路径](https://leetcode.cn/problems/shortest-path-visiting-all-nodes/) <br> [943. 最短超级串](https://leetcode.cn/problems/find-the-shortest-superstring/)|旅行商问题变形-访问到所有点 <br> 旅行商问题变形-接单词并处理最后的母串|
+|[1879. 两个数组最小的异或值之和](https://leetcode.cn/problems/minimum-xor-sum-of-two-arrays/)|两个数组上的状压 DP经典的状态使用|
 
 
 
