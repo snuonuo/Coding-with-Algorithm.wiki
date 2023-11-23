@@ -31,8 +31,9 @@
 |---|---|
 | [678. 有效的括号字符串](https://leetcode.cn/problems/valid-parenthesis-string/description/) | 关于括号匹配的问题 | 
 | [516. 最长回文子序列](https://leetcode.cn/problems/longest-palindromic-subsequence/)| 回文子序列 |
-| [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式|
 | [96. 不同的二叉搜索树](https://leetcode.cn/problems/unique-binary-search-trees/) | 区间DP: 卡特兰数 |
+| [877. 石子游戏](https://leetcode.cn/problems/stone-game/) | 区间DP+博弈论|
+| [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式|
 
 ## 状压DP
 | 题目 | 题解 |
