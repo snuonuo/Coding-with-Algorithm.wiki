@@ -49,33 +49,33 @@
 
 
 ## 状态机DP
-| 题目 | 题解 | 代码链接 |
-|---|---|---|
-|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/)|经典题||
-|[LCR 091. 粉刷房子](https://leetcode.cn/problems/JEj789/)|经典题||
-|[926. 将字符串翻转到单调递增](https://leetcode.cn/problems/flip-string-to-monotone-increasing/)| f(i, 0)表示将这一位改为0，f(i,1)表示将这位改为1，然后再转移，经典的状态机思考模型||
-|[552. 学生出勤记录 II](https://leetcode.cn/problems/student-attendance-record-ii/)|dp[长度，A 的数量，结尾连续 L 的数量]||
-|[790. 多米诺和托米诺平铺](https://leetcode.cn/problems/domino-and-tromino-tiling/)|在序列的基础上每个位置有特殊的状态，他可以由前面的序列状态转移过来||
-|[801. 使序列递增的最小交换次数](https://leetcode.cn/problems/minimum-swaps-to-make-sequences-increasing/)|在两个数组上状态机dp, 考虑好限制条件就好了||
+| 题目 | 题解 | 
+|---|---|
+|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/)|经典题|
+|[LCR 091. 粉刷房子](https://leetcode.cn/problems/JEj789/)|经典题|
+|[926. 将字符串翻转到单调递增](https://leetcode.cn/problems/flip-string-to-monotone-increasing/)| f(i, 0)表示将这一位改为0，f(i,1)表示将这位改为1，然后再转移，经典的状态机思考模型|
+|[552. 学生出勤记录 II](https://leetcode.cn/problems/student-attendance-record-ii/)|dp[长度，A 的数量，结尾连续 L 的数量]|
+|[790. 多米诺和托米诺平铺](https://leetcode.cn/problems/domino-and-tromino-tiling/)|在序列的基础上每个位置有特殊的状态，他可以由前面的序列状态转移过来|
+|[801. 使序列递增的最小交换次数](https://leetcode.cn/problems/minimum-swaps-to-make-sequences-increasing/)|在两个数组上状态机dp, 考虑好限制条件就好了|
 
 ## 数位DP
-| 题目 | 题解 | 代码链接 |
-|---|---|---|
-|[1012. 至少有 1 位重复的数字](https://leetcode.cn/problems/numbers-with-repeated-digits/)|||
-|[902. 最大为 N 的数字组合](https://leetcode.cn/problems/numbers-at-most-n-given-digit-set/) | | |
-|[233. 数字 1 的个数](https://leetcode.cn/problems/number-of-digit-one/) <br> [面试题 17.06. 2出现的次数](https://leetcode.cn/problems/number-of-2s-in-range-lcci/)|||
-|[600. 不含连续1的非负整数](https://leetcode.cn/problems/non-negative-integers-without-consecutive-ones/)|||
-|[788. 旋转数字](https://leetcode.cn/problems/rotated-digits/)|||
+| 题目 | 题解 | 
+|---|---|
+|[1012. 至少有 1 位重复的数字](https://leetcode.cn/problems/numbers-with-repeated-digits/)||
+|[902. 最大为 N 的数字组合](https://leetcode.cn/problems/numbers-at-most-n-given-digit-set/) | 
+|[233. 数字 1 的个数](https://leetcode.cn/problems/number-of-digit-one/) <br> [面试题 17.06. 2出现的次数](https://leetcode.cn/problems/number-of-2s-in-range-lcci/)||
+|[600. 不含连续1的非负整数](https://leetcode.cn/problems/non-negative-integers-without-consecutive-ones/)||
+|[788. 旋转数字](https://leetcode.cn/problems/rotated-digits/)||
 
 ## 树形DP
-| 题目 | 题解 | 代码链接 |
-|---|---|---|
-|[124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) <br> [2246. 相邻字符不同的最长路径](https://leetcode.cn/problems/longest-path-with-different-adjacent-characters/)|当前节点作为最高的点统计答案,然后选其中一条链向上传递 | |
-|[310. 最小高度树](https://leetcode.cn/problems/minimum-height-trees/) | | |
-|[834. 树中距离之和](https://leetcode.cn/problems/sum-of-distances-in-tree/)| 经典换根DP:从父亲的答案和子树的数量计算转移过来，要首先dfs预处理子树数量||
+| 题目 | 题解 | 
+|---|---|
+|[124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) <br> [2246. 相邻字符不同的最长路径](https://leetcode.cn/problems/longest-path-with-different-adjacent-characters/)|当前节点作为最高的点统计答案,然后选其中一条链向上传递 | 
+|[310. 最小高度树](https://leetcode.cn/problems/minimum-height-trees/) | | 
+|[834. 树中距离之和](https://leetcode.cn/problems/sum-of-distances-in-tree/)| 经典换根DP:从父亲的答案和子树的数量计算转移过来，要首先dfs预处理子树数量|
 
 
 ## 博弈论DP
-| 题目 | 题解 | 代码 |
-|  ----  | ----  | ---- |
-| [464. 我能赢吗](https://leetcode.cn/problems/can-i-win/description/) <br> [913. 猫和老鼠](https://leetcode.cn/problems/cat-and-mouse/description/)<br>[1728. 猫和老鼠 II](https://leetcode.cn/problems/cat-and-mouse-ii/description/) | 1.记忆化搜索 2.博弈论 | [题解](https://leetcode.cn/problems/can-i-win/solutions/2497390/ji-yi-hua-sou-suo-dpbo-yi-lun-by-shen-nu-8uxt/) <br> [官方题解](https://leetcode.cn/problems/cat-and-mouse/solutions/1190205/mao-he-lao-shu-by-leetcode-solution-444x/)->朴素的写法已经超时了，要用toposort后面再回来写,猫和老II也是用拓扑排序实现的后面再写| 
+| 题目 | 题解 | 
+|  ----  | ----  | 
+| [464. 我能赢吗](https://leetcode.cn/problems/can-i-win/description/) <br> [913. 猫和老鼠](https://leetcode.cn/problems/cat-and-mouse/description/)<br>[1728. 猫和老鼠 II](https://leetcode.cn/problems/cat-and-mouse-ii/description/) | 1.记忆化搜索 2.博弈论  [题解](https://leetcode.cn/problems/can-i-win/solutions/2497390/ji-yi-hua-sou-suo-dpbo-yi-lun-by-shen-nu-8uxt/) <br> [官方题解](https://leetcode.cn/problems/cat-and-mouse/solutions/1190205/mao-he-lao-shu-by-leetcode-solution-444x/)->朴素的写法已经超时了，要用toposort后面再回来写,猫和老II也是用拓扑排序实现的后面再写| 
