@@ -3,25 +3,23 @@
 
 ## 线性DP
 
-| 题目 | 题解 | 代码 |
-|  ----  | ----  | ---- |
-| [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/) <br>  [1137. 第 N 个泰波那契数](https://leetcode.cn/problems/n-th-tribonacci-number/submissions/476436105/) <br> [45. 跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) <br> [LCP 07. 传递信息](https://leetcode-cn.com/problems/chuan-di-xin-xi/) | 1. 简单的记忆化搜索 <br> 2. 矩阵快速幂 <br> 3.线性DP经典模板 | [两种算法的题解](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/solutions/2494390/ji-yi-hua-sou-suo-ju-zhen-kuai-su-mi-by-no6aj/) |
+| 题目 | 题解 |
+|  ----  | ----  |
+| [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/) <br>  [1137. 第 N 个泰波那契数](https://leetcode.cn/problems/n-th-tribonacci-number/submissions/476436105/) <br> [45. 跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) <br> [LCP 07. 传递信息](https://leetcode-cn.com/problems/chuan-di-xin-xi/) | 1. 简单的记忆化搜索 <br> 2. 矩阵快速幂 <br> 3.线性DP经典模板  [两种算法的题解](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/solutions/2494390/ji-yi-hua-sou-suo-ju-zhen-kuai-su-mi-by-no6aj/) |
 | [97. 交错字符串](https://leetcode.cn/problems/interleaving-string/description/) <br> [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/) <br> [1035. 不相交的线](https://leetcode.cn/problems/uncrossed-lines/) <br> [583. 两个字符串的删除操作](https://leetcode.cn/problems/delete-operation-for-two-strings/)| 记忆化搜索，经典的在两个字符串上DP | [代码](https://leetcode.cn/problems/interleaving-string/solutions/2495857/dpji-yi-hua-sou-suo-by-shen-nuo-you-o8rg/) |
-|[剑指 Offer II 003. 前 n 个数字二进制中 1 的个数](https://leetcode.cn/problems/w3tCBm/) | | |
-|[剑指 Offer 42. 连续子数组的最大和](https://leetcode-cn.com/problems/lian-xu-zi-shu-zu-de-zui-da-he-lcof/) <br> [467. 环绕字符串中唯一的子字符串](https://leetcode.cn/problems/unique-substrings-in-wraparound-string/) |经典统计子串问题：不是按照下标的顺序的逻辑组织DP状态，按照结尾字母是什么 | |
-|| | |
-|[799. 香槟塔](https://leetcode.cn/problems/champagne-tower/) | | |
-|[808. 分汤](https://leetcode.cn/problems/soup-servings/) | 有意思的概率DP，从上到下和从下到上两种思考方式| |
-|[688. 骑士在棋盘上的概率](https://leetcode.cn/problems/knight-probability-in-chessboard/description/) <br> [576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|经典的记忆化搜索/有步数限制的棋盘上DP | |
-|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/) <br> [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/) <br> [740. 删除并获得点数](https://leetcode.cn/problems/delete-and-earn/) <br> [978. 最长湍流子数组](https://leetcode-cn.com/problems/longest-turbulent-subarray/) | 经典选子序列问题：每个位置选或不选 <br> <br>打家劫舍变形题目 <br> 每个位置分情况的打家劫舍（状态方程怎么选取决于与上一个元素的大小比较）| |
-| | | |
-|[650. 只有两个键的键盘](https://leetcode.cn/problems/2-keys-keyboard/) |使用因数进行状态转移的经典DP | |
-|[91. 解码方法](https://leetcode.cn/problems/decode-ways/)| 分情况进行转移->转移方程不止一种按条件选择| |
-| [1218. 最长定差子序列](https://leetcode.cn/problems/longest-arithmetic-subsequence-of-given-difference/) <br> [873. 最长的斐波那契子序列的长度](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/) <br> [446. 等差数列划分 II - 子序列](https://leetcode.cn/problems/arithmetic-slices-ii-subsequence/)| DP+哈希记录状态 <br><br><br>DP+每个位置记录一个公差哈希表||
-|[1668. 最大重复子字符串](https://leetcode.cn/problems/maximum-repeating-substring/)| 经典的转移方程，字符串上的DP+字符串哈希优化||
-|[673. 最长递增子序列的个数](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/) <br> [646. 最长数对链](https://leetcode.cn/problems/maximum-length-of-pair-chain/) <br><br> [368. 最大整除子集](https://leetcode.cn/problems/largest-divisible-subset/) <br> [334. 递增的三元子序列](https://leetcode.cn/problems/increasing-triplet-subsequence/) <br> [354. 俄罗斯套娃信封问题](https://leetcode.cn/problems/russian-doll-envelopes/)|LIS+重置计数 <br> 二维LIS + 为什么对是因为按a排序[a, b]计算f[a]的时候，所有的f[x]其中[x,b]中b<a都已经算好了满足无后效性 <br> LIS变形题 <br> O(nlogn)的做法或者固定长度的LIS使用O(n)的做法 <br> 二维LIS||
-|[139. 单词拆分](https://leetcode.cn/problems/word-break/)|与字符串算法相结合（哈希表，tire树）||
-|[940. 不同的子序列 II](https://leetcode.cn/problems/distinct-subsequences-ii/)|序列DP，处理重复的子序列问题，可以使用f[s]表示以s结尾的串||
+|[剑指 Offer II 003. 前 n 个数字二进制中 1 的个数](https://leetcode.cn/problems/w3tCBm/) | | 
+|[剑指 Offer 42. 连续子数组的最大和](https://leetcode-cn.com/problems/lian-xu-zi-shu-zu-de-zui-da-he-lcof/) <br> [467. 环绕字符串中唯一的子字符串](https://leetcode.cn/problems/unique-substrings-in-wraparound-string/) |经典统计子串问题：不是按照下标的顺序的逻辑组织DP状态，按照结尾字母是什么 | 
+|[799. 香槟塔](https://leetcode.cn/problems/champagne-tower/) | | 
+|[808. 分汤](https://leetcode.cn/problems/soup-servings/) | 有意思的概率DP，从上到下和从下到上两种思考方式| 
+|[688. 骑士在棋盘上的概率](https://leetcode.cn/problems/knight-probability-in-chessboard/description/) <br> [576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|经典的记忆化搜索/有步数限制的棋盘上DP | 
+|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/) <br> [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/) <br> [740. 删除并获得点数](https://leetcode.cn/problems/delete-and-earn/) <br> [978. 最长湍流子数组](https://leetcode-cn.com/problems/longest-turbulent-subarray/) | 经典选子序列问题：每个位置选或不选 <br> <br>打家劫舍变形题目 <br> 每个位置分情况的打家劫舍（状态方程怎么选取决于与上一个元素的大小比较）| 
+|[650. 只有两个键的键盘](https://leetcode.cn/problems/2-keys-keyboard/) |使用因数进行状态转移的经典DP | 
+|[91. 解码方法](https://leetcode.cn/problems/decode-ways/)| 分情况进行转移->转移方程不止一种按条件选择| 
+| [1218. 最长定差子序列](https://leetcode.cn/problems/longest-arithmetic-subsequence-of-given-difference/) <br> [873. 最长的斐波那契子序列的长度](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/) <br> [446. 等差数列划分 II - 子序列](https://leetcode.cn/problems/arithmetic-slices-ii-subsequence/)| DP+哈希记录状态 <br><br><br>DP+每个位置记录一个公差哈希表|
+|[1668. 最大重复子字符串](https://leetcode.cn/problems/maximum-repeating-substring/)| 经典的转移方程，字符串上的DP+字符串哈希优化|
+|[673. 最长递增子序列的个数](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/) <br> [646. 最长数对链](https://leetcode.cn/problems/maximum-length-of-pair-chain/) <br><br> [368. 最大整除子集](https://leetcode.cn/problems/largest-divisible-subset/) <br> [334. 递增的三元子序列](https://leetcode.cn/problems/increasing-triplet-subsequence/) <br> [354. 俄罗斯套娃信封问题](https://leetcode.cn/problems/russian-doll-envelopes/)|LIS+重置计数 <br> 二维LIS + 为什么对是因为按a排序[a, b]计算f[a]的时候，所有的f[x]其中[x,b]中b<a都已经算好了满足无后效性 <br> LIS变形题 <br> O(nlogn)的做法或者固定长度的LIS使用O(n)的做法 <br> 二维LIS|
+|[139. 单词拆分](https://leetcode.cn/problems/word-break/)|与字符串算法相结合（哈希表，tire树）|
+|[940. 不同的子序列 II](https://leetcode.cn/problems/distinct-subsequences-ii/)|序列DP，处理重复的子序列问题，可以使用f[s]表示以s结尾的串|
 
 
 ## 背包DP
