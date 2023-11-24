@@ -42,6 +42,8 @@
 |[691. 贴纸拼词](https://leetcode.cn/problems/stickers-to-spell-word/)|经典又有意思的状压DP|
 |[847. 访问所有节点的最短路径](https://leetcode.cn/problems/shortest-path-visiting-all-nodes/) <br> [943. 最短超级串](https://leetcode.cn/problems/find-the-shortest-superstring/)|旅行商问题变形-访问到所有点 <br> 旅行商问题变形-接单词并处理最后的母串|
 |[1879. 两个数组最小的异或值之和](https://leetcode.cn/problems/minimum-xor-sum-of-two-arrays/)|两个数组上的状压 DP经典的状态使用|
+|[1994. 好子集的数目](https://leetcode.cn/problems/the-number-of-good-subsets/)| 数值范围内进行DP，分解子集|
+|[2305. 公平分发饼干](https://leetcode.cn/problems/fair-distribution-of-cookies/)|经典的状压DP枚举子集的思路，注意枚举state子集的写法|
 
 
 
