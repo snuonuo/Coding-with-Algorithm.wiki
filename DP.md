@@ -34,6 +34,7 @@
 | [96. 不同的二叉搜索树](https://leetcode.cn/problems/unique-binary-search-trees/) | 区间DP: 卡特兰数 |
 | [877. 石子游戏](https://leetcode.cn/problems/stone-game/) | 区间DP+博弈论|
 | [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+记忆化搜索的实现方式|
+| [312. 戳气球](https://leetcode.cn/problems/burst-balloons/)|f[l][r]=max(f[l][k-1]+f[k+1][r]+nums[k]*nums[l-1]*nums[r+1])|
 
 ## 状压DP
 | 题目 | 题解 |
