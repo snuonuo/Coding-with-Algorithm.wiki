@@ -1,4 +1,13 @@
 Welcome to the LeetCode wiki!
+
+## [第 373 场周赛](https://leetcode.cn/contest/weekly-contest-373/)
+
+第一题：简单枚举
+
+[第三题](https://leetcode.cn/problems/make-lexicographically-smallest-array-by-swapping-elements/)：分组排序+思维
+
+[第二题，第四题](https://leetcode.cn/problems/count-beautiful-substrings-ii/)：哈希表记录同余状态+分解质因数处理平方同余
+
 ## [第 371 场周赛](https://leetcode.cn/contest/weekly-contest-371/)
 
 第一题：简单枚举 
