@@ -30,6 +30,22 @@
 |||
 
 ## 背包DP
+**0-1背包：**
+dp[i][j] 表示使用了前i个物品，占用了j体积的最大价值：dp[i][j]=max(dp[i-1][j],dp[i-1][j-v[i]]+w[i])
+由于，状态转移只会依赖i-1中的两个状态（dp[i-1][j]和dp[i-1][j-v[i]]），因此可以考虑优化掉一维，由于第二维使用的是j和 j-v[i],于是考虑倒着枚举体积：
+dp[j] 表示使用了体积j所获得的最大价值：dp[j]=max(dp[j], dp[j-v[i]]+w[i]).
+|--|--|
+|[LCR 101. 分割等和子集](https://leetcode.cn/problems/NUPfPr/)|能不能恰好组成总体积为sum/2的背包|
+|[494. 目标和](https://leetcode.cn/problems/target-sum/) <br> [1049. 最后一块石头的重量 II](https://leetcode.cn/problems/last-stone-weight-ii/)|01背包变形: 选择一些物品使得总和为target'的方案数|
+
+**完全背包**
+
+
+|--|--|
+|[279. 完全平方数](https://leetcode.cn/problems/perfect-squares/) <br> [LCR 103. 零钱兑换](https://leetcode.cn/problems/gaM7Ch/) <br> [518. 零钱兑换 II](https://leetcode.cn/problems/coin-change-ii/)|非常直接的完全背包 <br> 非常直接的完全背包统计最小值 <br> 非常直接的完全背包统计方案|
+
+
+
 
 ## 区间DP
 | 题目 | 题解 | 
