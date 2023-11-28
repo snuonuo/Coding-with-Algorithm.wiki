@@ -67,7 +67,109 @@ dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 
 每个物品有多个，朴素的写法是在0-1背包的基础上加一维，枚举每种物品的数量。无论是二维的写法还是优化成一维前两维的枚举顺序都与0-1背包一致。
 
-多重背包的优化：
+```
+class Solution {
+    public int maxValue(int N, int C, int[] s, int[] v, int[] w) {
+        int[] dp = new int[C + 1];
+        for (int i = 0; i < N; i++) {
+            for (int j = C; j >= v[i]; j--) {
+                for (int k = 0; k <= s[i] && j >= k * v[i]; k++) {
+                    dp[j] = Math.max(dp[j], dp[j - k * v[i]] + k * w[i]);
+                }
+            }
+        }
+        return dp[C];
+    }
+}
+```
+
+多重背包的优化 - 二进制优化：
+
+使用log(num[i])个数来代替第i个物品可能的被选择数量。
+
+```
+class Solution {
+    public int maxValue(int N, int C, int[] s, int[] v, int[] w) {
+        // 扁平化
+        List<Integer> worth = new ArrayList<>();
+        List<Integer> volume = new ArrayList<>();
+
+        // 我们希望每件物品都进行扁平化，所以首先遍历所有的物品
+        for (int i = 0; i < N; i++) {
+            // 获取每件物品的出现次数
+            int val = s[i];
+            // 进行扁平化：如果一件物品规定的使用次数为 7 次，我们将其扁平化为三件物品：1*重量&1*价值、2*重量&2*价值、4*重量&4*价值
+            // 三件物品都不选对应了我们使用该物品 0 次的情况、只选择第一件扁平物品对应使用该物品 1 次的情况、只选择第二件扁平物品对应使用该物品 2 次的情况，只选择第一件和第二件扁平物品对应了使用该物品 3 次的情况 ... 
+            for (int k = 1; k <= val; k *= 2) { 
+                val -= k;
+                worth.add(w[i] * k);
+                volume.add(v[i] * k);
+            }
+            if (val > 0) {
+                worth.add(w[i] * val);
+                volume.add(v[i] * val);
+            }
+        }
+
+        // 0-1 背包问题解决方案
+        int[] dp = new int[C + 1];
+        for (int i = 0; i < worth.size(); i++) {
+            for (int j = C; j >= volume.get(i); j--) {
+                dp[j] = Math.max(dp[j], dp[j - volume.get(i)] + worth.get(i));
+            }
+        }
+        return dp[C];
+    }
+}
+```
+
+
+多重背包的优化 - 单调队列优化：
+
+状态f[i]只能由f[i-k*v[i]]转移过来，即f[i]只由模体积v[i]同余的比她更小的状态转移过来。
+
+于是内层循环（固定余数的前提下），使用单调队列来记录状态，以达到O(1)时间进行状态转移。
+
+```
+class Solution {
+    public int maxValue(int N, int C, int[] s, int[] v, int[] w) {
+        int[] dp = new int[C + 1];
+        int[] g = new int[C + 1]; // 辅助队列，记录的是上一次的结果
+        int[] q = new int[C + 1]; // 主队列，记录的是本次的结果
+
+        // 枚举物品
+        for (int i = 0; i < N; i++) {
+            int vi = v[i];
+            int wi = w[i];
+            int si = s[i];
+
+            // 将上次算的结果存入辅助数组中
+            g = dp.clone();
+
+            // 枚举余数
+            for (int j = 0; j < vi; j++) {
+                // 初始化队列，head 和 tail 分别指向队列头部和尾部
+                int head = 0, tail = -1;
+                // 枚举同一余数情况下，有多少种方案。
+                // 例如余数为 1 的情况下有：1、vi + 1、2 * vi + 1、3 * vi + 1 ...
+                for (int k = j; k <= C; k+=vi) {
+                    dp[k] = g[k];
+                    // 将不在窗口范围内的值弹出
+                    if (head <= tail && q[head] < k - si * vi) head++;
+                    // 如果队列中存在元素，直接使用队头来更新
+                    if (head <= tail) dp[k] = Math.max(dp[k], g[q[head]] + (k - q[head]) / vi * wi);
+                    // 当前值比对尾值更优，队尾元素没有存在必要，队尾出队
+                    while (head <= tail && g[q[tail]] - (q[tail] - j) / vi * wi <= g[k] - (k - j) / vi * wi) tail--;
+                    // 将新下标入队 
+                    q[++tail] = k;
+                }
+            }
+        }
+        return dp[C];
+    }
+}
+```
+
 
 
 
