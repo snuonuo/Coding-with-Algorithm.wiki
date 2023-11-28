@@ -60,6 +60,80 @@ dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 
 
 
+**多重背包**
+每个物品有多个，朴素的写法是在0-1背包的基础上加一维，枚举每种物品的数量。无论是二维的写法还是优化成一维前两维的枚举顺序都与0-1背包一致。
+
+多重背包的优化：
+
+
+
+**混合背包**
+混合背包其实就是综合了「01 背包」、「完全背包」和「多重背包」三种传统背包问题。
+
+我们知道在一维空间优化方式中「01 背包」将当前容量 j 按照“从大到小”进行遍历，而「完全背包」则是将当前容量 j 按照“从小到大”进行遍历。
+
+同时「多重背包」可以通过「二进制优化」彻底转移成「01 背包」。
+
+所以我们只需要根据第 i 个物品是「01 背包」物品还是「完全背包」物品，选择不同的遍历顺序即可。
+
+`
+class Solution {
+    public int maxValue(int N, int C, int[] w, int[] v, int[] s) {
+        // 构造出物品的「价值」和「体积」列表
+        List<Integer> worth = new ArrayList<>();
+        List<Integer> volume = new ArrayList<>();
+        for (int i = 0; i < N; i++) {
+            int type = s[i];
+            
+            // 多重背包：应用「二进制优化」转换为 0-1 背包问题
+            if (type > 0) { 
+                for (int k = 1; k <= type; k *= 2) {
+                    type -= k;
+                    worth.add(w[i] * k);
+                    volume.add(v[i] * k);
+                }
+                if (type > 0) {
+                    worth.add(w[i] * type);
+                    volume.add(v[i] * type);
+                }
+                
+            // 01 背包：直接添加
+            } else if (type == -1) {
+                worth.add(w[i]);
+                volume.add(v[i]);
+                
+            // 完全背包：对 worth 做翻转进行标记
+            } else {
+                worth.add(-w[i]);
+                volume.add(v[i]);
+            }
+        }
+        
+        // 使用「一维空间优化」方式求解三种背包问题
+        int[] dp = new int[C + 1];
+        for (int i = 0; i < worth.size(); i++) {
+            int wor = worth.get(i);
+            int vol = volume.get(i);
+            
+            // 完全背包：容量「从小到大」进行遍历
+            if (wor < 0) { 
+                for (int j = vol; j <= C; j++) {
+                    // 同时记得将 worth 重新翻转为正整数
+                    dp[j] = Math.max(dp[j], dp[j - vol] - wor); 
+                }
+                
+            // 01 背包：包括「原本的 01 背包」和「经过二进制优化的完全背包」
+            // 容量「从大到小」进行遍历
+            } else { 
+                for (int j = C; j >= vol; j--) {
+                    dp[j] = Math.max(dp[j], dp[j - vol] + wor);
+                }
+            }
+        }
+        return dp[C];
+    }
+}
+`
 
 ## 区间DP
 | 题目 | 题解 | 
