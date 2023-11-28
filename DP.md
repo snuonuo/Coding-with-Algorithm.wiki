@@ -60,6 +60,7 @@ dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 |||
 |--|--|
 |[279. 完全平方数](https://leetcode.cn/problems/perfect-squares/) <br> [LCR 103. 零钱兑换](https://leetcode.cn/problems/gaM7Ch/) <br> [518. 零钱兑换 II](https://leetcode.cn/problems/coin-change-ii/)|非常直接的完全背包 <br> 非常直接的完全背包统计最小值 <br> 非常直接的完全背包统计方案|
+|1449. 数位成本和为目标值的最大数字||
 
 
 
@@ -243,6 +244,71 @@ class Solution {
 }
 
 ```
+
+
+
+
+**分组背包**
+
+物品分成若干个组，每组中物品只能选一个（组内互斥）：
+
+```
+for (int i = 1; i <= N; i++) {
+            int[] vi = v[i - 1];
+            int[] wi = w[i - 1];
+            int si = S[i - 1];
+            for (int j = 1; j <= C; j++) {
+                dp[i][j] = dp[i - 1][j];
+                for (int k = 0; k < si; k++) {
+                    if (j >= vi[k]) {
+                        dp[i][j] = Math.max(dp[i][j], dp[i - 1][j - vi[k]] + wi[k]);
+                    }
+                }
+            }
+        }
+```
+
+优化后与0-1背包写法一致：
+
+```
+for (int i = 1; i <= N; i++) {
+            int[] vi = v[i - 1];
+            int[] wi = w[i - 1];
+            int si = S[i - 1];
+            for (int j = C; j >= 0; j--) {
+                for (int k = 0; k < si; k++) {
+                    if (j >= vi[k]) {
+                        dp[j] = Math.max(dp[j], dp[j - vi[k]] + wi[k]);
+                    }
+                }
+            }
+        }
+```
+|||
+|---|---|
+|[1155. 掷骰子等于目标和的方法数](https://leetcode.cn/problems/number-of-dice-rolls-with-target-sum/)| 分组背包裸题|
+
+
+**多维背包**
+
+|||
+|---|---|
+|[474. 一和零](https://leetcode.cn/problems/ones-and-zeroes/)||
+|[879. 盈利计划](https://leetcode.cn/problems/profitable-schemes/)||
+
+
+**树上背包**
+
+树形背包又称为「树上背包」或是「有依赖的背包」，其是「树形 DP」与「分组背包」的结合。
+物品之间的依赖关系形成了一棵树。
+
+|||
+|---|---|
+|洛谷 P1064 [NOIP2006 提高组] 金明的预算方案|普通写法+二进制枚举写法|
+|||
+
+
+
 
 ## 区间DP
 | 题目 | 题解 | 
