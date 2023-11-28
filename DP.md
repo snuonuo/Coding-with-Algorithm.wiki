@@ -76,7 +76,8 @@ dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 
 所以我们只需要根据第 i 个物品是「01 背包」物品还是「完全背包」物品，选择不同的遍历顺序即可。
 
-`
+
+```
 class Solution {
     public int maxValue(int N, int C, int[] w, int[] v, int[] s) {
         // 构造出物品的「价值」和「体积」列表
@@ -134,7 +135,7 @@ class Solution {
     }
 }
 
-`
+```
 
 ## 区间DP
 | 题目 | 题解 | 
