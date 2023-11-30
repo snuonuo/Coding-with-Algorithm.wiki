@@ -21,13 +21,7 @@
 |[139. 单词拆分](https://leetcode.cn/problems/word-break/)|与字符串算法相结合（哈希表，tire树）|
 |[940. 不同的子序列 II](https://leetcode.cn/problems/distinct-subsequences-ii/)|序列DP，处理重复的子序列问题，可以使用f[s]表示以s结尾的串|
 
-## 同余同差哈希表记录转态
-| 题目 | 题解 | 
-|---|---|
-|[560. 和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/) <br> [525. 连续数组](https://leetcode.cn/problems/contiguous-array/)|前缀和+同差为定值k <br> 求满足要求的方案数|
-|[974. 和可被 K 整除的子数组](https://leetcode.cn/problems/subarray-sums-divisible-by-k/) <br> [1590. 使数组和能被 P 整除](https://leetcode.cn/problems/make-sum-divisible-by-p/) <br> [523. 连续的子数组和](https://leetcode.cn/problems/continuous-subarray-sum/) |前缀和+模k为0(注意负数的处理方式) <br> 不会，重写 <br> 不会，重写|
-|||
-|||
+
 
 ## 背包DP
 
