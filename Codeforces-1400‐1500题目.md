@@ -1,4 +1,4 @@
-构造题思维题
+## 构造题思维题
 |||
 |--|--|
 |[C. Add, Divide and Floor](https://codeforces.com/problemset/problem/1901/C)|将所有数通过floor(a_i+x)/2变成相同的数最小操作数，贪心地每次的x设为现在数组的min值，直到最大值和最小值相等|
