@@ -6,3 +6,17 @@
 |||
 |||
 
+## 技巧
+
+### 同余同差哈希表记录转态
+|||
+|---|---|
+|[560. 和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/) <br> [525. 连续数组](https://leetcode.cn/problems/contiguous-array/)|前缀和+同差为定值k <br> 求满足要求的方案数|
+|[974. 和可被 K 整除的子数组](https://leetcode.cn/problems/subarray-sums-divisible-by-k/) <br> [1590. 使数组和能被 P 整除](https://leetcode.cn/problems/make-sum-divisible-by-p/) <br> [523. 连续的子数组和](https://leetcode.cn/problems/continuous-subarray-sum/) |前缀和+模k为0(注意负数的处理方式) <br> 不会，重写 <br> 不会，重写|
+|||
+
+|||
+|---|---|
+|[C. Torn Lucky Ticket](https://codeforces.com/problemset/problem/1895/C)|使用二维哈希表或者map<pair,int>记录状态，重点在于如何快速划分字符串，并且枚举对称轴时要避免重复统计（当对称轴在整个字符串一侧时只要枚举一次）|
+|||
+
