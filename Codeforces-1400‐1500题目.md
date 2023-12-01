@@ -6,7 +6,7 @@
 
 ## 技巧
 
-### 同余同差哈希表记录转态
+### 同余同差哈希表记录状态
 |||
 |---|---|
 |[560. 和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/) <br> [525. 连续数组](https://leetcode.cn/problems/contiguous-array/)|前缀和+同差为定值k <br> 求满足要求的方案数|
@@ -15,6 +15,7 @@
 |||
 |---|---|
 |[C. Torn Lucky Ticket](https://codeforces.com/problemset/problem/1895/C)|使用二维哈希表或者map<pair,int>记录状态，重点在于如何快速划分字符串，并且枚举对称轴时要避免重复统计（当对称轴在整个字符串一侧时只要枚举一次）|
+|[F. You Are So Beautiful](https://codeforces.com/contest/1883/problem/F)|题目有点绕：统计所有的合法区间(l, r)，合法区间指a的子序列a[l,r]（连续）在a中是唯一的子串（不连续） <br> 于是对于每一个合法的(l, r)，al要是最左边的数字al, ar要是最右边的数字ar <br> 对于每个最右边的ar前面有多少个最左边的al就是与他能组成合法(l,r)的数量，对每个最右边的ar都做这样的统计即得到答案。 <br> 这个操作可以使用前缀和+哈希做到 <br> 值得注意的是使用unordered_map TLE了，换成map成功通过。|
 
 
 ## 双指针
