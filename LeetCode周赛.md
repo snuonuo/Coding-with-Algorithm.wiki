@@ -1,8 +1,11 @@
 Welcome to the LeetCode wiki!
 
 ## [第 374 场周赛](https://leetcode.cn/contest/weekly-contest-374/)
+
 [第二题](https://leetcode.cn/problems/minimum-number-of-coins-to-be-added/description/)：归纳法，很经典的题目，拼凑连续的区间[灵神的题解](https://leetcode.cn/problems/minimum-number-of-coins-to-be-added/solutions/2551707/yong-gui-na-fa-si-kao-pythonjavacgo-by-e-8etj/)
+
 [第三题](https://leetcode.cn/problems/count-complete-substrings/description/)：滑动窗口，多写写，经典又容易写错
+
 [第四题](https://leetcode.cn/problems/count-the-number-of-infection-sequences/description/)：纯数学题，组合数学+公式计算组合数+逆元
 
 ## [第 373 场周赛](https://leetcode.cn/contest/weekly-contest-373/)
