@@ -315,12 +315,11 @@ for (int i = 1; i <= N; i++) {
 | 题目 | 题解 | 
 |---|---|
 | [678. 有效的括号字符串](https://leetcode.cn/problems/valid-parenthesis-string/description/) | 关于括号匹配的问题，有O(n)的写法，不是区间DP经典问题但是一个经典的括号匹配问题 | 
-| [516. 最长回文子序列](https://leetcode.cn/problems/longest-palindromic-subsequence/)| 回文子序列:区间DP子序列的经典写法 |
+| [516. 最长回文子序列](https://leetcode.cn/problems/longest-palindromic-subsequence/) <br> [1312. 让字符串成为回文串的最少插入次数](https://leetcode.cn/problems/minimum-insertion-steps-to-make-a-string-palindrome/)| 回文子序列:区间DP子序列的经典写法 <br> |s|-最长回文子序列的长度 |
 | [96. 不同的二叉搜索树](https://leetcode.cn/problems/unique-binary-search-trees/) | 区间DP: 卡特兰数 |
 | [877. 石子游戏](https://leetcode.cn/problems/stone-game/) | 区间DP+博弈论|
 | [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+minmax二分|
 | [312. 戳气球](https://leetcode.cn/problems/burst-balloons/)|f[l][r]=max(f[l][k-1]+f[k+1][r]+nums[k]*nums[l-1]*nums[r+1])|
-| [1312. 让字符串成为回文串的最少插入次数](https://leetcode.cn/problems/minimum-insertion-steps-to-make-a-string-palindrome/)||
 | [1547. 切棍子的最小成本](https://leetcode.cn/problems/minimum-cost-to-cut-a-stick/)|
 | [1000. 合并石头的最低成本](https://leetcode.cn/problems/minimum-cost-to-merge-stones/)||
 | [1039. 多边形三角剖分的最低得分](https://leetcode.cn/problems/minimum-score-triangulation-of-polygon/)||
