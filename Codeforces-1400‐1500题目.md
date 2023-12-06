@@ -5,6 +5,7 @@
 |[B. Milena and Admirer](https://codeforces.com/problemset/problem/1898/B)|将每个数变为ai-x与x，使得原序列不递减的最小操作数。 <br> 这里贪心的从后往前枚举，将前面这个数划分为小于等于后一个数：要将一个数x以不断除二的方式拆分成k个数，需要操作k-1次。 <br> k为多少呢？ai=v1+v2+...+vk<=lst+lst+..+lst=k*lst,则k=ceil(ai/lst)，重要技巧上取整的写法ceil(ai/k)=(ai+k-1)/k <br> 那么lst又会更新成多少呢？将ai分成了k份，每一份为ai/k下取整 <br> 有关数字怎么拆分的是重要技巧|
 |[C. Card Game](https://codeforces.com/problemset/problem/1882/C)| [tutorial](https://codeforces.com/blog/entry/120792)|
 |[C. Swap Adjacent Elements](https://codeforces.com/problemset/problem/920/C)|a是1-n的一个排列，s是一个0-1序列，如果s[i]=1表示a[i]可以与a[i+1]交换，问能不能使得变成有序序列. <br>  **分组排序**重要技巧，0会将整个数组分成若干部分，每一部分之内分组排序，最后判断一遍a[i]==i就好了|
+|[C. Valera and Elections](https://codeforces.com/problemset/problem/369/C)| 前期1600比现在的1400简单多了，一棵树有好边和坏边，可以选一些点操作使得他到1的路径上所有边变成好边，问n-1条边全为好边的最小操作次数。 <br>  两次BFS，以1为根，每个节点的所有儿子互相不能覆盖，儿子可以被自己的儿子覆盖，因此DFS统计即可，没有被覆盖的儿子要选中，备覆盖了就不用管了直接把他子树的值加过来即可。|
 
 ## 技巧
 
