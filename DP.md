@@ -319,9 +319,7 @@ for (int i = 1; i <= N; i++) {
 | [96. 不同的二叉搜索树](https://leetcode.cn/problems/unique-binary-search-trees/) | 区间DP: 卡特兰数 |
 | [877. 石子游戏](https://leetcode.cn/problems/stone-game/) | 区间DP+博弈论|
 | [375. 猜数字大小 II](https://leetcode.cn/problems/guess-number-higher-or-lower-ii/description/) | 区间DP+minmax二分|
-| [312. 戳气球](https://leetcode.cn/problems/burst-balloons/)|f[l][r]=max(f[l][k-1]+f[k+1][r]+nums[k]*nums[l-1]*nums[r+1])|
-| [1547. 切棍子的最小成本](https://leetcode.cn/problems/minimum-cost-to-cut-a-stick/)|
-| [1000. 合并石头的最低成本](https://leetcode.cn/problems/minimum-cost-to-merge-stones/)||
+| [1039. 多边形三角剖分的最低得分](https://leetcode.cn/problems/minimum-score-triangulation-of-polygon/) <br> [312. 戳气球](https://leetcode.cn/problems/burst-balloons/) <br> [1547. 切棍子的最小成本](https://leetcode.cn/problems/minimum-cost-to-cut-a-stick/) <br> [1000. 合并石头的最低成本](https://leetcode.cn/problems/minimum-cost-to-merge-stones/)| 模板题 <br> <br> f[l][r]=max(f[l][k-1]+f[k+1][r]+nums[k]*nums[l-1]*nums[r+1]) <br> <br> f[i][j] = min(f[i][j], f[i][k - 1] + f[k + 1][j])+cuts[j + 1] - cuts[i - 1]; <br> <br> 跟切棍子一样的状态转移方程，但是要隔k个枚举而不是挨着枚举。|
 | [1039. 多边形三角剖分的最低得分](https://leetcode.cn/problems/minimum-score-triangulation-of-polygon/)||
 
 
