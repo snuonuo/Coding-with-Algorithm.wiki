@@ -55,3 +55,9 @@
 |---|---|
 |[D. Jumping Through Segments](https://codeforces.com/problemset/problem/1907/D)|每次跳x，问最小的x能从第一个线段跳到最后一个线段 <br> 二分答案，check答案：a,b记录最小值和最大值，a=max(a-mid,l[i]), b=max(b+mid, r[i]) |
 |||
+
+
+## DP
+|||
+|---|---|
+|[E. Block Sequence](https://codeforces.com/problemset/problem/1881/E)|求删除一些数，使得原数组变成一系列blocks的形式，每个block都以他的长度开头，问最少删除多少个元素。 <br> 简单小DP，从后往前枚举，第i个元素删或者不删，dp[i]=min(dp[i+a[i]+1], dp[i+1]+1)|
