@@ -53,7 +53,7 @@
 |||
 |---|---|
 | [B. Alice and the List of Presents](https://codeforces.com/problemset/problem/1236/B) | n个球的重集，放到m个盒子里，每个盒子不能放相同的球，可以有空盒，问有多少种方案。  <br>  对于1个球放到m个盒子中有2^m种方案-1（全为空），每个球是独立的，因此满足乘法原理 有(2^m-1)^n种方案。|
-|||
+|[Effects of Anti Pimples](https://codeforces.com/problemset/problem/1876/B)| 选择一些a[i]涂黑，然后将所有图黑的a[i]的倍数全部涂黑，然后记这样一次操作的值为所有被涂黑的最大值，然后统计所有涂黑方案的值的和。 <br>  ans=sum(a[i]*num[i])， a[i]为被涂黑的最大值，其他的被涂黑的值怎么选呢？首先必须全部比a[i]小，然后他们的倍数没有比a[i]大的，这样的数一共有k个，然后num[i]=2^k.|
 
 ## 二分
 
