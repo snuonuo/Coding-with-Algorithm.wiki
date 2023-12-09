@@ -12,7 +12,6 @@
 |[799. 香槟塔](https://leetcode.cn/problems/champagne-tower/) | | 
 |[808. 分汤](https://leetcode.cn/problems/soup-servings/) | 有意思的概率DP，从上到下和从下到上两种思考方式| 
 |[688. 骑士在棋盘上的概率](https://leetcode.cn/problems/knight-probability-in-chessboard/description/) <br> [576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|经典的记忆化搜索/有步数限制的棋盘上DP | 
-|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/) <br> [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/) <br> [740. 删除并获得点数](https://leetcode.cn/problems/delete-and-earn/) <br> [978. 最长湍流子数组](https://leetcode-cn.com/problems/longest-turbulent-subarray/) | 经典选子序列问题：每个位置选或不选 <br> <br>打家劫舍变形题目 <br> 每个位置分情况的打家劫舍（状态方程怎么选取决于与上一个元素的大小比较）| 
 |[650. 只有两个键的键盘](https://leetcode.cn/problems/2-keys-keyboard/) |使用因数进行状态转移的经典DP | 
 |[91. 解码方法](https://leetcode.cn/problems/decode-ways/)| 分情况进行转移->转移方程不止一种按条件选择| 
 | [1218. 最长定差子序列](https://leetcode.cn/problems/longest-arithmetic-subsequence-of-given-difference/) <br> [873. 最长的斐波那契子序列的长度](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/) <br> [446. 等差数列划分 II - 子序列](https://leetcode.cn/problems/arithmetic-slices-ii-subsequence/)| DP+哈希记录状态 <br><br><br>DP+每个位置记录一个公差哈希表|
@@ -337,7 +336,7 @@ for (int i = 1; i <= N; i++) {
 ## 状态机DP
 | 题目 | 题解 | 
 |---|---|
-|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/)|经典题|
+|[198. 打家劫舍](https://leetcode.cn/problems/house-robber/) <br> [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/) <br> [740. 删除并获得点数](https://leetcode.cn/problems/delete-and-earn/) <br> [978. 最长湍流子数组](https://leetcode-cn.com/problems/longest-turbulent-subarray/) | 经典选子序列问题：每个位置选或不选 <br> <br>打家劫舍变形题目 <br> 每个位置分情况的打家劫舍（状态方程怎么选取决于与上一个元素的大小比较）| 
 |[LCR 091. 粉刷房子](https://leetcode.cn/problems/JEj789/)|经典题|
 |[926. 将字符串翻转到单调递增](https://leetcode.cn/problems/flip-string-to-monotone-increasing/)| f(i, 0)表示将这一位改为0，f(i,1)表示将这位改为1，然后再转移，经典的状态机思考模型|
 |[552. 学生出勤记录 II](https://leetcode.cn/problems/student-attendance-record-ii/)|dp[长度，A 的数量，结尾连续 L 的数量]|
