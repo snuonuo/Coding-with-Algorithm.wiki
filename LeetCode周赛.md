@@ -1,5 +1,18 @@
 Welcome to the LeetCode wiki!
 
+## [第 375 场周赛](https://leetcode.cn/contest/weekly-contest-375/)
+
+第二题：python pow(a,b,m)可以直接实现快速幂；
+
+第三题：uuper_bound，或者写双指针都可以写，多写几遍很经典，要手速快；
+
+第四题：区间合并+简单组合数学（或者不思考找规律）划分。
+
+
+
+[第三题]()：滑动窗口，多写写，经典又容易写错
+
+
 ## [第 374 场周赛](https://leetcode.cn/contest/weekly-contest-374/)
 
 [第二题](https://leetcode.cn/problems/minimum-number-of-coins-to-be-added/description/)：归纳法，很经典的题目，拼凑连续的区间[灵神的题解](https://leetcode.cn/problems/minimum-number-of-coins-to-be-added/solutions/2551707/yong-gui-na-fa-si-kao-pythonjavacgo-by-e-8etj/)
