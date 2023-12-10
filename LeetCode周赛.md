@@ -4,13 +4,9 @@ Welcome to the LeetCode wiki!
 
 第二题：python pow(a,b,m)可以直接实现快速幂；
 
-第三题：uuper_bound，或者写双指针都可以写，多写几遍很经典，要手速快；
+第三题：uuper_bound，或者写双指针都可以写，多写几遍很经典，要手速快；滑动窗口，多写写，经典又容易写错
 
 第四题：区间合并+简单组合数学（或者不思考找规律）划分。
-
-
-
-[第三题]()：滑动窗口，多写写，经典又容易写错
 
 
 ## [第 374 场周赛](https://leetcode.cn/contest/weekly-contest-374/)
