@@ -21,6 +21,40 @@
 使用JAVA写链表翻转,链表的使用，以及栈的使用。
 
 
+[LCR 124. 推理二叉树](https://leetcode.cn/problems/zhong-jian-er-cha-shu-lcof/)
+
+前序遍历，中序遍历构建二叉树。
+
+[LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/)
+
+斐波那切数列，简单小DP，如果能写个矩阵快速幂或者手推公式就会很加分。
+
+[LCR 127. 跳跃训练](https://leetcode.cn/problems/qing-wa-tiao-tai-jie-wen-ti-lcof/)
+
+斐波那切数列，与上题一致。
+
+[LCR 128. 库存管理 I](https://leetcode.cn/problems/xuan-zhuan-shu-zu-de-zui-xiao-shu-zi-lcof/)
+
+二分法，奇怪的二分，注意好边界
+
+[LCR 129. 字母迷宫](https://leetcode.cn/problems/ju-zhen-zhong-de-lu-jing-lcof/)
+
+dfs: 注意同一个类中的函数参数互相不能访问，记得把变量开在类里，或者将参数直接传进参数里。
+
+
+[LCR 130. 衣橱整理](https://leetcode.cn/problems/ji-qi-ren-de-yun-dong-fan-wei-lcof/)
+
+BFS: java的bfs用到了java容器
+
+
+
+
+
+
+
+
+
+
 
 
 
