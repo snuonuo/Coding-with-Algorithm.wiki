@@ -47,6 +47,44 @@ dfs: 注意同一个类中的函数参数互相不能访问，记得把变量开
 BFS: java的bfs用到了java容器
 
 
+[LCR 131. 砍竹子 I](https://leetcode.cn/problems/jian-sheng-zi-lcof/description/)
+
+DP写法比较难
+
+贪心要证明
+
+数学推导更加要证明 
+
+总之多写几遍比较好
+
+
+[LCR 132. 砍竹子 II](https://leetcode.cn/problems/jian-sheng-zi-ii-lcof/)
+
+在前一个题目的基础上加上一个快速幂
+
+[LCR 133. 位 1 的个数](https://leetcode.cn/problems/er-jin-zhi-zhong-1de-ge-shu-lcof/)
+
+普通的O(n)过滤一遍
+
+使用lowbit O(1的个数)过滤一遍
+
+[LCR 134. Pow(x, n)](https://leetcode.cn/problems/shu-zhi-de-zheng-shu-ci-fang-lcof/)
+
+快速幂
+
+[LCR 135. 报数](https://leetcode.cn/problems/da-yin-cong-1dao-zui-da-de-nwei-shu-lcof/)
+
+全排列生成大整数
+
+[LCR 136. 删除链表的节点](https://leetcode.cn/problems/shan-chu-lian-biao-de-jie-dian-lcof/)
+
+删除链表的一个指定节点
+
+
+
+
+
+
 
 
 
