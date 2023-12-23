@@ -55,6 +55,7 @@
 |---|---|
 | [B. Alice and the List of Presents](https://codeforces.com/problemset/problem/1236/B) | n个球的重集，放到m个盒子里，每个盒子不能放相同的球，可以有空盒，问有多少种方案。  <br>  对于1个球放到m个盒子中有2^m种方案-1（全为空），每个球是独立的，因此满足乘法原理 有(2^m-1)^n种方案。|
 |[Effects of Anti Pimples](https://codeforces.com/problemset/problem/1876/B)| 选择一些a[i]涂黑，然后将所有图黑的a[i]的倍数全部涂黑，然后记这样一次操作的值为所有被涂黑的最大值，然后统计所有涂黑方案的值的和。 <br>  ans=sum(a[i]*num[i])， a[i]为被涂黑的最大值，其他的被涂黑的值怎么选呢？首先必须全部比a[i]小，然后他们的倍数没有比a[i]大的，这样的数一共有k个，然后num[i]=2^k.|
+|[1907E - Good Triples](https://codeforces.com/contest/1907/problem/E)|给一个n，问有多少个triplet(a,b,c)使得，三数之和为n，digtsum(a)+digtsum(b)+digtsum(c)=digtsum(n) <br> 观察可得如果三个数每一位分别考虑，如果某一位和进位了则永远不可能和他们和的digtsum相等。 于是每一位可以单独考虑，枚举每一位可能的a和b，然后各个位数互不影响乘法原理。|
 
 ## 二分
 
@@ -68,3 +69,4 @@
 |||
 |---|---|
 |[E. Block Sequence](https://codeforces.com/problemset/problem/1881/E)|求删除一些数，使得原数组变成一系列blocks的形式，每个block都以他的长度开头，问最少删除多少个元素。 <br> 简单小DP，从后往前枚举，第i个元素删或者不删，dp[i]=min(dp[i+a[i]+1], dp[i+1]+1)|
+|[1875D - Jellyfish and Mex](https://codeforces.com/contest/1875/problem/D)| 每次删除数组a中一个数，删完之后ans+=mex(a)，求ans的最小值。 <br>  f[i]=min(f[i], f[j]+cnt[i]*j)，假设删完之后的mex是i,则f[i]表示达到这个状态的最小ans是多少，他要从所有比他大的j转移过来，在消灭掉cnt[i]个i之前，会有cnt[i]个比他大的j贡献到答案中。最后答案-m。|
