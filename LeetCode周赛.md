@@ -1,5 +1,13 @@
 Welcome to the LeetCode wiki!
 
+## [第 377 场周赛](https://leetcode.cn/contest/weekly-contest-377/)
+
+第二题：要注意最大值取模 ≠ 取模的最大值，平时统计的是方案数取模或者都是“加减乘”这样就可以一路取模得到最终答案；但是这题是求最值，这样中间判断最值的时候不能取模，要等最后再算面积。
+
+第四题：[100158. 转换字符串的最小成本 II](https://leetcode.cn/problems/minimum-cost-to-convert-string-ii/) DP+Trie+Foyd，多写几遍。
+
+
+
 ## [第 375 场周赛](https://leetcode.cn/contest/weekly-contest-375/)
 
 第二题：python pow(a,b,m)可以直接实现快速幂；
