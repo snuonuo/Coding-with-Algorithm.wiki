@@ -56,7 +56,7 @@
 |[Effects of Anti Pimples](https://codeforces.com/problemset/problem/1876/B)| 选择一些a[i]涂黑，然后将所有图黑的a[i]的倍数全部涂黑，然后记这样一次操作的值为所有被涂黑的最大值，然后统计所有涂黑方案的值的和。 <br>  ans=sum(a[i]*num[i])， a[i]为被涂黑的最大值，其他的被涂黑的值怎么选呢？首先必须全部比a[i]小，然后他们的倍数没有比a[i]大的，这样的数一共有k个，然后num[i]=2^k.|
 |[C. Watering an Array](https://codeforces.com/contest/1917/problem/C)|求数组中乘积最小的triplet个数<br> 重要的是x个a, y个b，z个c，有多少种组合（a<=b<=c）？ 这个的话就分类讨论一下，x>=3就说明全相等:x*(x-1)*(x-2)/6; x=2就说明前两个固定了:z;  x=1再按照上边思路讨论剩下两个是否相等。|
 
-|||
+|数位||
 |---|---|
 |[1907E - Good Triples](https://codeforces.com/contest/1907/problem/E)|给一个n，问有多少个triplet(a,b,c)使得，三数之和为n，digtsum(a)+digtsum(b)+digtsum(c)=digtsum(n) <br> 观察可得如果三个数每一位分别考虑，如果某一位和进位了则永远不可能和他们和的digtsum相等。 于是每一位可以单独考虑，枚举每一位可能的a和b，然后各个位数互不影响乘法原理。|
 
