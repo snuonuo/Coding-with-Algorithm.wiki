@@ -44,7 +44,7 @@
 |||
 |---|---|
 |[D. In Love](https://codeforces.com/problemset/problem/1883/D)| 判断是否存在重叠的区间：只需要记录所有区间左端点maxl的最大值和所有区间右端点的最小值minr,如果maxl>minr就代表不存在重合的区间。 <br> 于是现在的问题变成了如何快速的维护一堆数的最大值和最小值，并且还要支持插入删除操作。 <br> 最先想到的是priority_queue存最值和支持插入操作，unordered_map辅助维护删除操作。 <br> 一个之前不会用的STL容器：multiset<int>他可以支持插入删除并且自己是有序的，为这道题量身定制。|
-|||
+|[923B - Producing Snow](https://codeforces.com/problemset/problem/923/B)|每天造v[i]大小的雪人，每个雪人融化t[i]大小，输出每天融化多少体积? <br> 使用小根堆记录雪人大小，每次将剩余体积<=s+t[i]的弹出加到答案里，剩下的雪人每个对答案贡献t[i]。 放入堆的时候要操作一下+s，表示前面的累计对后面的天数不影响。|
 
 
 
