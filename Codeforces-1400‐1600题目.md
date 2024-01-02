@@ -74,5 +74,5 @@
 ## DP
 |||
 |---|---|
-|[E. Block Sequence](https://codeforces.com/problemset/problem/1881/E)|求删除一些数，使得原数组变成一系列blocks的形式，每个block都以他的长度开头，问最少删除多少个元素。 <br> 简单小DP，从后往前枚举，第i个元素删或者不删，dp[i]=min(dp[i+a[i]+1], dp[i+1]+1)|
+|[E. Block Sequence](https://codeforces.com/problemset/problem/1881/E)|求删除一些数，使得原数组变成一系列blocks的形式，每个block都以他的长度开头，问最少删除多少个元素。 <br> 简单小DP，dp[i]表示以i为第一个元素最少删除多少个，从后往前枚举，第i个元素删或者不删，dp[i]=min(dp[i+a[i]+1], dp[i+1]+1)|
 |[1875D - Jellyfish and Mex](https://codeforces.com/contest/1875/problem/D)| 每次删除数组a中一个数，删完之后ans+=mex(a)，求ans的最小值。 <br>  f[i]=min(f[i], f[j]+cnt[i]*j)，假设删完之后的mex是i,则f[i]表示达到这个状态的最小ans是多少，他要从所有比他大的j转移过来，在消灭掉cnt[i]个i之前，会有cnt[i]个比他大的j贡献到答案中。最后答案-m。|
