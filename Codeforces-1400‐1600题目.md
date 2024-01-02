@@ -5,7 +5,7 @@
 |[B. Milena and Admirer](https://codeforces.com/problemset/problem/1898/B)|将每个数变为ai-x与x，使得原序列不递减的最小操作数。 <br> 这里贪心的从后往前枚举，将前面这个数划分为小于等于后一个数：要将一个数x以不断除二的方式拆分成k个数，需要操作k-1次。 <br> k为多少呢？ai=v1+v2+...+vk<=lst+lst+..+lst=k*lst,则k=ceil(ai/lst)，重要技巧上取整的写法ceil(ai/k)=(ai+k-1)/k <br> 那么lst又会更新成多少呢？将ai分成了k份，每一份为ai/k下取整 <br> 有关数字怎么拆分的是重要技巧|
 |[C. Card Game](https://codeforces.com/problemset/problem/1882/C)| [tutorial](https://codeforces.com/blog/entry/120792)|
 |[C. Swap Adjacent Elements](https://codeforces.com/problemset/problem/920/C)|a是1-n的一个排列，s是一个0-1序列，如果s[i]=1表示a[i]可以与a[i+1]交换，问能不能使得变成有序序列. <br>  **分组排序**重要技巧，0会将整个数组分成若干部分，每一部分之内分组排序，最后判断一遍a[i]==i就好了|
-|[C. Valera and Elections](https://codeforces.com/problemset/problem/369/C)| 前期1600比现在的1400简单多了，一棵树有好边和坏边，可以选一些点操作使得他到1的路径上所有边变成好边，问n-1条边全为好边的最小操作次数。 <br>  两次BFS，以1为根，每个节点的所有儿子互相不能覆盖，儿子可以被自己的儿子覆盖，因此DFS统计即可，没有被覆盖的儿子要选中，备覆盖了就不用管了直接把他子树的值加过来即可。|
+|[C. Valera and Elections](https://codeforces.com/problemset/problem/369/C)| 前期1600比现在的1400简单多了，一棵树有好边和坏边，可以选一些点操作使得他到1的路径上所有边变成好边，问n-1条边全为好边的最小操作次数。 <br> 以1为根，每个节点的所有儿子互相不能覆盖，儿子可以被自己的儿子覆盖，因此DFS统计即可，没有被覆盖的儿子要选中，备覆盖了就不用管了直接把他子树的值加过来即可。|
 |[B. Binary Palindromes](https://codeforces.com/contest/1251/problem/B)|将n个0-1字符串通过任意的两两字符交换，最多能得到多少个回文串 <br> 构造+分类讨论，首先奇数长度的字符串自身交换可以达到回文；<br> 剩下偶数长度的，如果1的个数是偶数，则他们可以通过交换达到回文； <br> 否则，偶数长度，奇数个1奇数个0单独放一个串里，其他人构成回文。|
 |[C. Watering an Array](https://codeforces.com/problemset/problem/1917/C)|每天从两种操作中选一种操作，一共操作d天（d<1e9），问最多能得多少分？ 操作一：在第i天，将前bi个数加一；操作二：将a清零，分数+=a中ai==i的个数。 <br> 由于d很大，可以想到有规律可循，然后可以想到，当a数组为[0000..]之后，经过操作每次分数只能+1，于是贪心的操作是：一半用于+1，一半用于清零统计答案。于是现在问题变成枚举a何时第一次清零，由于d很大，显然不能枚举到d天，由于一次清零操作最多为答案贡献n（n个位置），于是当枚举天数超过2n时就不划算了，因为2n天全部浪费掉了没有贡献任何答案，但是如果按照一开始的清零策略也能贡献2n/2=n的答案。于是只用枚举到min(d,2n)就好了.|
 
@@ -28,6 +28,7 @@
 |bitmask||
 |---|---|
 |[Iva & Pav](https://codeforces.com/problemset/problem/1878/E)| 给定q个询问，每个询问给定l和k，问f(l,r)>=k的最大的r, 其中f(l,r)表示[l,r]所有元素相与。 <br> 首先，对于每一的二进制位统计l之后一段连续的1的长度，表示这一位从l开始最大可以保留到哪儿（倒序枚举）。然后，对于每一个询问，都进行二分答案，对于二分的答案mid，如果每一位bit如果len[bit]>=mid-l+1，就贡献到答案中，如果答案大于k说明mid是一个合法的答案。|
+|[E. Vlad and a Pair of Numbers](https://codeforces.com/problemset/problem/1790/E)| **重要恒等式：a+b=aXORb+2(aANDb)**, 根据题意的方程和恒等式化简得：aANDb=(aXORb)/2；无解：aXORb是奇数或者aXORb和aANDb同一位同时为1就无解（只有0XOR1=1 这时0AND1=0不可能同时为1）；剩下情况有解，构造一组解 a=XOR|AND, b=AND|
 |||
 
 
@@ -37,14 +38,14 @@
 |---|---|
 |[C. Smilo and Monsters](https://codeforces.com/problemset/problem/1891/C)|杀n堆怪兽，两种杀法：1.一个一个杀 2.放大招杀，大招x是累计前面第一种方式杀掉怪兽的个数; <br> 最少操作数：一半一个一个杀，另一半放大招杀；但是由于放大招只能杀同一堆怪兽，因此一次性杀死最多的怪兽是更优的； <br> 考虑贪心的从后枚举要用大招杀死的怪兽堆j，要尽可能的把大堆怪兽不浪费大招的情况下杀死 <br> 于是考虑使用另一个指针i从前往后枚举积攒大招，判断大招如果不能杀死j堆，就累加a[i]; 如果 积攒的大招+a[i] 超过了a[j]能就杀一部分a[i]刚好满足杀死a[j]；一堆杀完了指针就往对向移动直至ij相遇 <br> 最后要特判i==j的情况：先放大招杀死x，再将剩余的分成两部分一部分一个个杀一部分放大招杀，这里要特判只剩下1个的情况，只剩下1答案+1，否则+剩下一半+1|
 |[G1. Dances (Easy version)](https://codeforces.com/problemset/problem/1883/G1)|同时删掉a,b序列中的两个数字（分别删掉任意一个）使得最后ai<bi的最小操作次数 <br> 排序之后，将最小的a值与第一个比他大的b值配对，遍历一遍，最后不能配对的就是必须删掉的，也就是满足题意的最小操作次数。(在两个序列上使用双指针 有序数组配对两个指正都只会向前移动后)|
-|[C. Cellular Network](https://codeforces.com/problemset/problem/702/C)|多指针滑动窗口,枚举第一个数组的每个位置求离他最近的左边和右边两个基站的坐标l,r，ans=max(min((a[i]-b[l]),(b[r]-a[i])))|
+|[C. Cellular Network](https://codeforces.com/problemset/problem/702/C)|基站覆盖村庄；多指针滑动窗口,枚举第一个数组的每个位置求离他最近的左边和右边两个基站的坐标l,r，ans=max(min((a[i]-b[l]),(b[r]-a[i])))|
 
 ## 数据结构
 
 |||
 |---|---|
 |[D. In Love](https://codeforces.com/problemset/problem/1883/D)| 判断是否存在重叠的区间：只需要记录所有区间左端点maxl的最大值和所有区间右端点的最小值minr,如果maxl>minr就代表不存在重合的区间。 <br> 于是现在的问题变成了如何快速的维护一堆数的最大值和最小值，并且还要支持插入删除操作。 <br> 最先想到的是priority_queue存最值和支持插入操作，unordered_map辅助维护删除操作。 <br> 一个之前不会用的STL容器：multiset<int>他可以支持插入删除并且自己是有序的，为这道题量身定制。|
-|[923B - Producing Snow](https://codeforces.com/problemset/problem/923/B)|每天造v[i]大小的雪人，每个雪人融化t[i]大小，输出每天融化多少体积? <br> 使用小根堆记录雪人大小，每次将剩余体积<=s+t[i]的弹出加到答案里，剩下的雪人每个对答案贡献t[i]。 放入堆的时候要操作一下+s，表示前面的累计对后面的天数不影响。|
+|[923B - Producing Snow](https://codeforces.com/problemset/problem/923/B)|第i天造v[i]大小的雪人，第i天每个雪人融化t[i]大小，输出每天一共融化多少雪人体积? <br> 使用小根堆记录雪人大小，因为不方便修改堆里的元素，使用s维护堆里的雪人累计融化了多少，每次将剩余体积<=s+t[i]的弹出加到答案里，剩下的雪人每个对答案贡献t[i]。 后放入堆的时候要操作一下+s，表示前面的累计融化的s对后面才堆好的雪人不影响。|
 
 
 
@@ -52,13 +53,14 @@
 
 |组合数学||
 |---|---|
-| [B. Alice and the List of Presents](https://codeforces.com/problemset/problem/1236/B) | n个球的重集，放到m个盒子里，每个盒子不能放相同的球，可以有空盒，问有多少种方案。  <br>  对于1个球放到m个盒子中有2^m种方案-1（全为空），每个球是独立的，因此满足乘法原理 有(2^m-1)^n种方案。|
+| [B. Alice and the List of Presents](https://codeforces.com/problemset/problem/1236/B) | n种球每种无限个，放到m个盒子里，每个盒子不能放相同的球，可以有空盒，问有多少种方案。  <br>  对于1个球放到m个盒子中有2^m种方案-1（全为空），每个球是独立的，因此满足乘法原理 有(2^m-1)^n种方案。|
 |[Effects of Anti Pimples](https://codeforces.com/problemset/problem/1876/B)| 选择一些a[i]涂黑，然后将所有图黑的a[i]的倍数全部涂黑，然后记这样一次操作的值为所有被涂黑的最大值，然后统计所有涂黑方案的值的和。 <br>  ans=sum(a[i]*num[i])， a[i]为被涂黑的最大值，其他的被涂黑的值怎么选呢？首先必须全部比a[i]小，然后他们的倍数没有比a[i]大的，这样的数一共有k个，然后num[i]=2^k.|
 |[C. Watering an Array](https://codeforces.com/contest/1917/problem/C)|求数组中乘积最小的triplet个数<br> 重要的是x个a, y个b，z个c，有多少种组合（a<=b<=c）？ 这个的话就分类讨论一下，x>=3就说明全相等:x*(x-1)*(x-2)/6; x=2就说明前两个固定了:z;  x=1再按照上边思路讨论剩下两个是否相等。|
 
 |数位||
 |---|---|
 |[1907E - Good Triples](https://codeforces.com/contest/1907/problem/E)|给一个n，问有多少个triplet(a,b,c)使得，三数之和为n，digtsum(a)+digtsum(b)+digtsum(c)=digtsum(n) <br> 观察可得如果三个数每一位分别考虑，如果某一位和进位了则永远不可能和他们和的digtsum相等。 于是每一位可以单独考虑，枚举每一位可能的a和b，然后各个位数互不影响乘法原理。|
+
 
 ## 二分
 
