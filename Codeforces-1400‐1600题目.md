@@ -46,6 +46,11 @@
 |||
 
 
+|前后缀分解||
+|---|---|
+|[1178B - WOW Factor](https://codeforces.com/problemset/problem/1178/B)|经典前后缀分解，前缀记录有多少个"w"，后缀记录有多少个"W"，枚举每一个"o"的位置i:ans=ans+pre[i]*suf[i]|
+|||
+
 ## 双指针+滑动窗口
 
 |||
