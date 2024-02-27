@@ -79,6 +79,10 @@
 |数位||
 |---|---|
 |[1907E - Good Triples](https://codeforces.com/contest/1907/problem/E)|给一个n，问有多少个triplet(a,b,c)使得，三数之和为n，digtsum(a)+digtsum(b)+digtsum(c)=digtsum(n) <br> 观察可得如果三个数每一位分别考虑，如果某一位和进位了则永远不可能和他们和的digtsum相等。 于是每一位可以单独考虑，枚举每一位可能的a和b，然后各个位数互不影响乘法原理。|
+T
+|复杂度计算||
+|---|---|
+|[B - Pleasant Pairs](https://codeforces.com/contest/1541/problem/B)|每个元素都互不相同，因此枚举的时候复杂度不会超过O(nlongn)|
 
 
 ## 二分
