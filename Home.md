@@ -24,3 +24,6 @@ Flood Fill
 字符串中的回溯问题
 
 游戏问题（八皇后）
+
+
+周赛DP题写一遍：[2023上半年LC周赛](https://leetcode.cn/circle/discuss/v2RXSN/)
