@@ -43,7 +43,7 @@
 |---|---|
 |[Iva & Pav](https://codeforces.com/problemset/problem/1878/E)| 给定q个询问，每个询问给定l和k，问f(l,r)>=k的最大的r, 其中f(l,r)表示[l,r]所有元素相与。 <br> 首先，对于每一的二进制位统计l之后一段连续的1的长度，表示这一位从l开始最大可以保留到哪儿（倒序枚举）。然后，对于每一个询问，都进行二分答案，对于二分的答案mid，如果每一位bit如果len[bit]>=mid-l+1，就贡献到答案中，如果答案大于k说明mid是一个合法的答案。|
 |[E. Vlad and a Pair of Numbers](https://codeforces.com/problemset/problem/1790/E)| **重要恒等式：a+b=aXORb+2(aANDb)**, 根据题意的方程和恒等式化简得：aANDb=(aXORb)/2；无解：aXORb是奇数或者aXORb和aANDb同一位同时为1就无解（只有0XOR1=1 这时0AND1=0不可能同时为1）；剩下情况有解，构造一组解 a=XOR|AND, b=AND|
-|||
+|[1513B - AND Sequences](https://codeforces.com/problemset/problem/1513/B)|最小的值就是所有元素and起来，所有等于这个AND值的数放在最左边和最右边：A(cnt,2)种方案，剩下的数全排列。一看就会，一想就废|
 
 
 |前后缀分解||
@@ -80,7 +80,8 @@
 |数位||
 |---|---|
 |[1907E - Good Triples](https://codeforces.com/contest/1907/problem/E)|给一个n，问有多少个triplet(a,b,c)使得，三数之和为n，digtsum(a)+digtsum(b)+digtsum(c)=digtsum(n) <br> 观察可得如果三个数每一位分别考虑，如果某一位和进位了则永远不可能和他们和的digtsum相等。 于是每一位可以单独考虑，枚举每一位可能的a和b，然后各个位数互不影响乘法原理。|
-T
+
+
 |复杂度计算||
 |---|---|
 |[B - Pleasant Pairs](https://codeforces.com/contest/1541/problem/B)|每个元素都互不相同，因此枚举的时候复杂度不会超过O(nlongn)|
