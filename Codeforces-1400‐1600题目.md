@@ -44,6 +44,7 @@
 |[Iva & Pav](https://codeforces.com/problemset/problem/1878/E)| 给定q个询问，每个询问给定l和k，问f(l,r)>=k的最大的r, 其中f(l,r)表示[l,r]所有元素相与。 <br> 首先，对于每一的二进制位统计l之后一段连续的1的长度，表示这一位从l开始最大可以保留到哪儿（倒序枚举）。然后，对于每一个询问，都进行二分答案，对于二分的答案mid，如果每一位bit如果len[bit]>=mid-l+1，就贡献到答案中，如果答案大于k说明mid是一个合法的答案。|
 |[E. Vlad and a Pair of Numbers](https://codeforces.com/problemset/problem/1790/E)| **重要恒等式：a+b=aXORb+2(aANDb)**, 根据题意的方程和恒等式化简得：aANDb=(aXORb)/2；无解：aXORb是奇数或者aXORb和aANDb同一位同时为1就无解（只有0XOR1=1 这时0AND1=0不可能同时为1）；剩下情况有解，构造一组解 a=XOR|AND, b=AND|
 |[1513B - AND Sequences](https://codeforces.com/problemset/problem/1513/B)|最小的值就是所有元素and起来，所有等于这个AND值的数放在最左边和最右边：A(cnt,2)种方案，剩下的数全排列。一看就会，一想就废|
+|[C - Interesting Sequence](https://codeforces.com/contest/1775/problem/C)| 给定n和x,求最小的m使得[n,m]之间所有书的AND=x,若不存在输出-1.<\br> 这题很好想，实现的时候稍微需要一点技巧。 x&(x+1) <=> 将x的最低的一段连续的1变为0. 所以只需要不断地使用lowbit将最低位的一段连续的1去掉直到与x相等，操作的次数就是+n就是m。m=n+lowbit(n) = 将n的最低的一段1去掉后的结果.然后将n的最后一段连续的1置0 -> n=n&m.|
 
 
 |前后缀分解||
