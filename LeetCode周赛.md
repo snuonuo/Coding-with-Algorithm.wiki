@@ -7,7 +7,7 @@ Welcome to the LeetCode wiki!
 将数字字符前面第一个字符删掉，输出剩余字符串？
 怎么写都能过，我写的一个随便的模拟，更方便的做法是栈。
 
-`
+```
 class Solution:
     def clearDigits(self, s: str) -> str:
 
@@ -18,7 +18,7 @@ class Solution:
             else:
                 st.append(c)
         return "".join(st)
-`
+```
 
 
 
@@ -28,7 +28,7 @@ class Solution:
 
 方法：模拟，练习写代码了。如果轮过一圈了，说明最后的赢家一定是整个序列的最大值了。没有轮一圈的时候就用打擂台的方式进行模拟。
 
-`
+```
 class Solution:
     def findWinningPlayer(self, skills: List[int], k: int) -> int:
 
@@ -41,7 +41,7 @@ class Solution:
             l+=1
             if l==k: break
         return max_ix
-`
+```
 
 
 第三题：[3176. 求出最长好子序列 I](https://leetcode.cn/problems/find-the-maximum-length-of-a-good-subsequence-i/)
@@ -54,7 +54,7 @@ dfs(i,j)表示前i个元素中，相邻元素不超过j的子序列最大值。
 
 退出条件想清楚：i==0时，不超过k对不相等是满足的，返回1而不是0.
 
-`
+```
 class Solution:
     def maximumLength(self, nums: List[int], k: int) -> int:
         n=len(nums)
@@ -74,14 +74,14 @@ class Solution:
             return x
         
         return max([dfs(i, k) for i in range(n)])
-`
+```
 
 
 第四题：[3177. 求出最长好子序列 II](https://leetcode.cn/problems/find-the-maximum-length-of-a-good-subsequence-ii/)
 
 数据加强版，要优化掉一维循环，可以记录mx[j]表示
 
-`
+```
 class Solution:
     def maximumLength(self, nums: List[int], k: int) -> int:
         fs = {}
@@ -95,7 +95,7 @@ class Solution:
                 mx[j + 1] = max(mx[j + 1], f[j])
         return mx[-1]
 
-`
+```
 
 
 
@@ -107,7 +107,7 @@ n个小孩传球，传到末尾往前传，问第k秒传到了谁的手里？
 
 方法一：模拟
 
-`
+```
 class Solution:
     def numberOfChild(self, n: int, k: int) -> int:
         ans=0
@@ -124,16 +124,16 @@ class Solution:
                     ans=1
                     d=1
         return ans
-`
+```
 
 方法二：数学
 
-`
+```
 class Solution:
     def numberOfChild(self, n: int, k: int) -> int:
         a,b=divmod(k,n-1)
         return b if a%2==0 else n-1-b 
-`
+```
 
 
 **第二题：**[3179. K 秒后第 N 个元素的值](https://leetcode.cn/problems/find-the-n-th-value-after-k-seconds/)
@@ -147,11 +147,11 @@ n个数，求k次前缀和，输出最后一个数是多少？
 斜着看就是一个杨辉三角可以用组合数解决；
 观察可知要得到的值是第k+n-1行的第n-1个值，是C(k+n-1, n-1)=C(k+n-1, k);
 
-`
+```
 class Solution:
     def valueAfterKSeconds(self, n: int, k: int) -> int:
         return comb(n + k - 1, k) % 1_000_000_007
-`
+```
 
 
 
@@ -161,7 +161,7 @@ n个数，每次那一个加到总和val中，下次拿的数不能比目前的�
 
 方法一：0-1背包
 
-`
+```
 
 class Solution:
     def maxTotalReward(self, rewardValues: List[int]) -> int:
@@ -179,12 +179,12 @@ class Solution:
                     ans=max(ans, j)
         return ans
 
-`
+```
 
 
 方法二：记忆化搜索
 
-`
+```
 class Solution:
     def maxTotalReward(self, rewardValues: List[int]) -> int:
         n=len(rewardValues)
@@ -207,7 +207,7 @@ class Solution:
         dfs(0)
         return ans
 
-`
+```
 
 
 
@@ -216,11 +216,11 @@ class Solution:
 
 是第三题的数据加强版，因为是bool值背包，可以使用biset来优化。
 
-`
+```
 for v in rewardsvalues:
     dp[i]=dp[i]|dp[i-v]
 
-`
+```
 
 将dp数组看成一个二进制大数，所有符合要求的状态：一个是不选v就是f本身，第二个就是低v位表示和小于v的状态，现在把这低v位左移v位表示移到i-v的对齐的位置。
 dp = dp | (dp&((1<<v) - 1))<<v
