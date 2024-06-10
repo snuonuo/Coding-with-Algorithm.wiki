@@ -1,5 +1,234 @@
 Welcome to the LeetCode wiki!
 
+## [第 132 场双周赛](https://leetcode.cn/contest/biweekly-contest-132/)
+
+第一题：[3174. 清除数字](https://leetcode.cn/problems/clear-digits/)
+
+将数字字符前面第一个字符删掉，输出剩余字符串？
+怎么写都能过，我写的一个随便的模拟，更方便的做法是栈。
+
+`
+
+class Solution:
+    def clearDigits(self, s: str) -> str:
+
+        st=[]
+        for c in s:
+            if c.isdigit():
+                st.pop()
+            else:
+                st.append(c)
+        return "".join(st)
+`
+
+
+
+第二题：[3175. 找到连续赢 K 场比赛的第一位玩家](https://leetcode.cn/problems/find-the-first-player-to-win-k-games-in-a-row/)
+
+从第一个人开始，与后面的人进行比较，大的继续往后比，小的排到整个序列的末尾；输出第一个连赢k场的人的下标。
+
+方法：模拟，练习写代码了。如果轮过一圈了，说明最后的赢家一定是整个序列的最大值了。没有轮一圈的时候就用打擂台的方式进行模拟。
+
+`
+
+class Solution:
+    def findWinningPlayer(self, skills: List[int], k: int) -> int:
+
+        l=-1
+        max_ix=0
+        for i,x in enumerate(skills):
+            if skills[max_ix]<x:
+                max_ix=i
+                l=0
+            l+=1
+            if l==k: break
+        return max_ix
+`
+
+
+第三题：[3176. 求出最长好子序列 I](https://leetcode.cn/problems/find-the-maximum-length-of-a-good-subsequence-i/)
+
+找出一个最长的子序列满足，相邻元素不相等的对数不超过K.
+
+经典dp，类似LIS，但是要多一个状态记录有多少个相邻元素不相等。
+
+dfs(i,j)表示前i个元素中，相邻元素不超过j的子序列最大值。
+
+退出条件想清楚：i==0时，不超过k对不相等是满足的，返回1而不是0.
+
+`
+class Solution:
+    def maximumLength(self, nums: List[int], k: int) -> int:
+        n=len(nums)
+        @cache
+        def dfs(i,j):
+            if j<0: return 0
+            if i==0: return 1
+                # if j==0 or j==1: return 1
+                # else: return 0
+            x=0
+            print(i,j)
+            for p in range(0, i):
+                if nums[i]==nums[p]:
+                    x=max(x, dfs(p,j)+1)
+                else:
+                    x=max(x, dfs(p,j-1)+1)
+            return x
+        
+        return max([dfs(i, k) for i in range(n)])
+`
+
+
+第四题：[3177. 求出最长好子序列 II](https://leetcode.cn/problems/find-the-maximum-length-of-a-good-subsequence-ii/)
+
+数据加强版，要优化掉一维循环，可以记录mx[j]表示
+
+`
+class Solution:
+    def maximumLength(self, nums: List[int], k: int) -> int:
+        fs = {}
+        mx = [0] * (k + 2)
+        for x in nums:
+            if x not in fs:
+                fs[x] = [0] * (k + 1)
+            f = fs[x]
+            for j in range(k, -1, -1):
+                f[j] = max(f[j], mx[j]) + 1
+                mx[j + 1] = max(mx[j + 1], f[j])
+        return mx[-1]
+
+`
+
+
+
+
+## [第 401 场周赛](https://leetcode.cn/contest/weekly-contest-401/)
+
+**第一题：**[3178. 找出 K 秒后拿着球的孩子](https://leetcode.cn/problems/find-the-child-who-has-the-ball-after-k-seconds/)
+n个小孩传球，传到末尾往前传，问第k秒传到了谁的手里？
+
+方法一：模拟
+
+`
+class Solution:
+    def numberOfChild(self, n: int, k: int) -> int:
+        ans=0
+        d=1
+        for i in range(k):
+            if d==1:
+                ans=ans+1
+                if ans==n:
+                    ans=n-2
+                    d=-1
+            else:
+                ans=ans-1
+                if ans==-1:
+                    ans=1
+                    d=1
+        return ans
+`
+
+方法二：数学
+
+`
+class Solution:
+    def numberOfChild(self, n: int, k: int) -> int:
+        a,b=divmod(k,n-1)
+        return b if a%2==0 else n-1-b 
+`
+
+
+**第二题：**[3179. K 秒后第 N 个元素的值](https://leetcode.cn/problems/find-the-n-th-value-after-k-seconds/)
+
+n个数，求k次前缀和，输出最后一个数是多少？
+
+方法一：直接模拟
+
+方法二：数学
+
+斜着看就是一个杨辉三角可以用组合数解决；
+观察可知要得到的值是第k+n-1行的第n-1个值，是C(k+n-1, n-1)=C(k+n-1, k);
+
+`
+class Solution:
+    def valueAfterKSeconds(self, n: int, k: int) -> int:
+        return comb(n + k - 1, k) % 1_000_000_007
+`
+
+
+
+**第三题：**[3180. 执行操作可获得的最大总奖励 I](https://leetcode.cn/problems/maximum-total-reward-using-operations-i/)
+
+n个数，每次那一个加到总和val中，下次拿的数不能比目前的总和少，问最多能拿多少总和？
+
+方法一：0-1背包
+
+`
+
+class Solution:
+    def maxTotalReward(self, rewardValues: List[int]) -> int:
+        n=len(rewardValues)
+        val=2*max(rewardValues)-1
+        rewardValues.sort()
+        dp=[False]*(val+1)
+        dp[0]=True
+        ans=0
+        for i in range(n):
+            for j in range(val,-1,-1):
+                if j<2*rewardValues[i] and j-rewardValues[i]>=0:
+                    dp[j]=dp[j] | dp[j-rewardValues[i]]
+                if dp[j]==True:
+                    ans=max(ans, j)
+        return ans
+
+`
+
+
+方法二：记忆化搜索
+
+`
+class Solution:
+    def maxTotalReward(self, rewardValues: List[int]) -> int:
+        n=len(rewardValues)
+        ans=0
+        path=defaultdict(int)
+        @cache
+        def dfs(res:int):
+            is_fi=True
+            for i in range(n):
+                val=rewardValues[i]
+                if val>res and path[i]==0:
+                    is_fi=False
+                    path[i]=1
+                    dfs(res+val)
+                    path[i]=0
+            if is_fi: 
+                nonlocal ans
+                ans=max(ans, res)
+            
+        dfs(0)
+        return ans
+
+`
+
+
+
+
+**第四题：**[3181. 执行操作可获得的最大总奖励 II](https://leetcode.cn/problems/maximum-total-reward-using-operations-ii/)
+
+是第三题的数据加强版，因为是bool值背包，可以使用biset来优化。
+
+`
+for v in rewardsvalues:
+    dp[i]=dp[i]|dp[i-v]
+
+`
+
+将dp数组看成一个二进制大数，所有符合要求的状态：一个是不选v就是f本身，第二个就是低v位表示和小于v的状态，现在把这低v位左移v位表示移到i-v的对齐的位置。
+dp = dp | (dp&((1<<v) - 1))<<v
+
+
+
 ## [第 377 场周赛](https://leetcode.cn/contest/weekly-contest-377/)
 
 第二题：要注意最大值取模 ≠ 取模的最大值，平时统计的是方案数取模或者都是“加减乘”这样就可以一路取模得到最终答案；但是这题是求最值，这样中间判断最值的时候不能取模，要等最后再算面积。
