@@ -8,7 +8,6 @@ Welcome to the LeetCode wiki!
 怎么写都能过，我写的一个随便的模拟，更方便的做法是栈。
 
 `
-
 class Solution:
     def clearDigits(self, s: str) -> str:
 
@@ -30,7 +29,6 @@ class Solution:
 方法：模拟，练习写代码了。如果轮过一圈了，说明最后的赢家一定是整个序列的最大值了。没有轮一圈的时候就用打擂台的方式进行模拟。
 
 `
-
 class Solution:
     def findWinningPlayer(self, skills: List[int], k: int) -> int:
 
