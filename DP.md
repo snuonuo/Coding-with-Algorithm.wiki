@@ -29,10 +29,22 @@ dp[i][j] 表示使用了前i个物品，占用了j体积的最大价值：dp[i][
 由于，状态转移只会依赖i-1中的两个状态（dp[i-1][j]和dp[i-1][j-v[i]]），因此可以考虑优化掉一维，由于第二维使用的是j和 j-v[i],于是考虑倒着枚举体积：
 
 dp[j] 表示使用了体积j所获得的最大价值：dp[j]=max(dp[j], dp[j-v[i]]+w[i]).
+
 |||
 |--|--|
-|[LCR 101. 分割等和子集](https://leetcode.cn/problems/NUPfPr/)|能不能恰好组成总体积为sum/2的背包|
-|[494. 目标和](https://leetcode.cn/problems/target-sum/) <br> [1049. 最后一块石头的重量 II](https://leetcode.cn/problems/last-stone-weight-ii/)|01背包变形: 选择一些物品使得总和为target'的方案数|
+|[2915. 和为目标值的最长子序列的长度](https://leetcode.cn/problems/length-of-the-longest-subsequence-that-sums-to-target/)<br>|和为target的子序列最大**长度**？注意初始化条件，初始化不合法和合法要区分开|
+|[2787. 将一个数字表示成幂的和的方案数](https://leetcode.cn/problems/ways-to-express-an-integer-as-sum-of-powers/)|自己构造物品序列，求**方案数**|
+
+|自己构造容量||
+|--|--|
+|[LCR 101. 分割等和子集](https://leetcode.cn/problems/NUPfPr/)|01背包变形: 能不能选择一些物品使得总和为target'(sum/2),**布尔值**背包|
+|[494. 目标和](https://leetcode.cn/problems/target-sum/)| X-Y=target,X+Y=s => X=(target+s)/2，求**方案数**|
+|[1049. 最后一块石头的重量 II](https://leetcode.cn/problems/last-stone-weight-ii/)||
+
+|二维约束||
+|--|--|
+|[474. 一和零](https://leetcode.cn/problems/ones-and-zeroes/)|求0不超过m,1不超过n的子集最大**个数**，选或者不选，不选贡献0，之前那个长度问题，和为特定值，见到不合法状态不能直接转移；这个题见到不合法状态可以直接转移|
+
 
 **完全背包**
 
