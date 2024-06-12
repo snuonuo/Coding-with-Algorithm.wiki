@@ -37,10 +37,11 @@
 |[F. You Are So Beautiful](https://codeforces.com/contest/1883/problem/F)|题目有点绕：统计所有的合法区间(l, r)，合法区间指a的子序列a[l,r]（连续）在a中是唯一的子串（不连续） <br> 于是对于每一个合法的(l, r)，al要是最左边的数字al, ar要是最右边的数字ar <br> 对于每个最右边的ar前面有多少个最左边的al就是与他能组成合法(l,r)的数量，对每个最右边的ar都做这样的统计即得到答案。 <br> 这个操作可以使用前缀和+哈希做到 <br> 值得注意的是使用unordered_map TLE了，换成map成功通过。|
 
 
-|前缀后缀+简单数学||
+|前缀后缀||
 |---|---|
 |[C. Theofanis' Nightmare](https://codeforces.com/problemset/problem/1903/C)| 将一个数组拆分成k个子数组使得$$\sum_{i=1}^{k}{i*part_i}$$最大，求这个最大和。<br> 上述和可以拆分成后缀表达的形式：即sum=suf[1]+suf[2]+...+suf[k-1]+suf[k],其中下标是每一个子集的最左边元素下标（简单的数学变换）,于是只要枚举每个位置是否要作为某个划分的最左边下标即可，这取决于他是否大于0，只有大于0的值才会给答案做贡献！ <br> 最后要知道suf[1]是必须要算进答案里的，以保证前面的值不会丢失。 |
-
+|[1178B - WOW Factor](https://codeforces.com/problemset/problem/1178/B)|经典前后缀分解，前缀记录有多少个"w"，后缀记录有多少个"W"，枚举每一个"o"的位置i:ans=ans+pre[i]*suf[i]|
+|||
 
 |bitmask||
 |---|---|
@@ -51,10 +52,6 @@
 |[](https://codeforces.com/problemset/problem/1362/C)|给定n，求popcount(1^2)+popcount(2^3)+popcount(3^4)+...+popcount(n-1^n),popcount(a)=a中1的个数|n^(n-1)只会在n的最低位1后面的位置全部变成1，对任意数n与n-1最后一位不同贡献1，对于偶数n第二位与n-1不同贡献1，对于4的倍数n第三位与n-1不同贡献1, .... , n+n/2+n/4+n/8+...|
 
 
-|前后缀分解||
-|---|---|
-|[1178B - WOW Factor](https://codeforces.com/problemset/problem/1178/B)|经典前后缀分解，前缀记录有多少个"w"，后缀记录有多少个"W"，枚举每一个"o"的位置i:ans=ans+pre[i]*suf[i]|
-|||
 
 ## 双指针+滑动窗口
 
