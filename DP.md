@@ -32,7 +32,7 @@ dp[j] 表示使用了体积j所获得的最大价值：dp[j]=max(dp[j], dp[j-v[i
 
 |||
 |--|--|
-|[2915. 和为目标值的最长子序列的长度](https://leetcode.cn/problems/length-of-the-longest-subsequence-that-sums-to-target/)<br>|和为target的子序列最大**长度**？注意初始化条件，初始化不合法和合法要区分开|
+|[2915. 和为目标值的最长子序列的长度](https://leetcode.cn/problems/length-of-the-longest-subsequence-that-sums-to-target/)<br>|和为target的子序列最大**长度**？注意初始化条件，要求恰好等于就要把dp初始化成负值，dp[0]=0;要是不超过就把dp初始化成全为0就好了。|
 |[2787. 将一个数字表示成幂的和的方案数](https://leetcode.cn/problems/ways-to-express-an-integer-as-sum-of-powers/)|自己构造物品序列，求**方案数**|
 |[1774. 最接近目标价格的甜点成本](https://leetcode.cn/problems/closest-dessert-cost/)|必须只能加一种原料，可以加多种辅料(0ok)但是每种辅料最多不超过两份。问最接近target价格的方案价格。原料作为初始化数组，辅料*1和辅料*2分别作为两种物品的0-1背包。|
 
@@ -64,7 +64,7 @@ dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 |||
 |--|--|
 |[279. 完全平方数](https://leetcode.cn/problems/perfect-squares/) <br> [LCR 103. 零钱兑换](https://leetcode.cn/problems/gaM7Ch/) <br> [518. 零钱兑换 II](https://leetcode.cn/problems/coin-change-ii/)|非常直接的完全背包 <br> 非常直接的完全背包统计最小值 <br> 非常直接的完全背包统计方案|
-|1449. 数位成本和为目标值的最大数字||
+|[1449. 数位成本和为目标值的最大数字](https://leetcode.cn/problems/form-largest-integer-with-digits-that-add-up-to-target/)|完全背包，但是要注意dp枚举是有顺序的，而答案数字的排列是无顺序的，要贪心的从大到小枚举，很多背包在做之前都要排序.|
 
 
 
