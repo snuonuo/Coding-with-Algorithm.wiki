@@ -2,6 +2,11 @@
 ## 线性DP
 
 ### LCS
+|||
+|---|---|
+|[1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/) <br> [583. 两个字符串的删除操作](https://leetcode.cn/problems/delete-operation-for-two-strings/)|LCS裸体|
+|[712. 两个字符串的最小ASCII删除和](https://leetcode.cn/problems/minimum-ascii-delete-sum-for-two-strings/) <br> [72. 编辑距离](https://leetcode.cn/problems/edit-distance/)|操作字符串：<br> 注意初始化条件：分别把两个字符串删成空 <br> 只在1上进行三种操作使得s1i变成与s2j相等，三种操作分别对应(i,j-1),(i-1,j),(i-1,j-1)|
+|||
 
 
 ### LIS
