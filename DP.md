@@ -1,6 +1,16 @@
 
 ## 线性DP
 
+### LCS
+
+
+### LIS
+
+
+### 
+
+
+
 | 题目 | 题解 |
 |  ----  | ----  |
 | [LCR 126. 斐波那契数](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/description/) <br>  [1137. 第 N 个泰波那契数](https://leetcode.cn/problems/n-th-tribonacci-number/submissions/476436105/) <br> [45. 跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) <br> [LCP 07. 传递信息](https://leetcode-cn.com/problems/chuan-di-xin-xi/) | 1. 简单的记忆化搜索 <br> 2. 矩阵快速幂 <br> 3.线性DP经典模板  [两种算法的题解](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/solutions/2494390/ji-yi-hua-sou-suo-ju-zhen-kuai-su-mi-by-no6aj/) |
@@ -22,7 +32,7 @@
 
 ## 背包DP
 
-**0-1背包**
+### **0-1背包**
 
 dp[i][j] 表示使用了前i个物品，占用了j体积的最大价值：dp[i][j]=max(dp[i-1][j],dp[i-1][j-v[i]]+w[i])
 
@@ -46,8 +56,11 @@ dp[j] 表示使用了体积j所获得的最大价值：dp[j]=max(dp[j], dp[j-v[i
 |--|--|
 |[474. 一和零](https://leetcode.cn/problems/ones-and-zeroes/)|求0不超过m,1不超过n的子集最大**个数**，选或者不选，不选贡献0，之前那个长度问题，和为特定值，见到不合法状态不能直接转移；这个题见到不合法状态可以直接转移|
 
+|bitset优化bool 0-1背包||
+|--|--|
+|[3181. 执行操作可获得的最大总奖励 II](https://leetcode.cn/problems/maximum-total-reward-using-operations-ii/)|写出0-1背包之后使用bitset优化|
 
-**完全背包**
+### **完全背包**
 
 dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 
@@ -68,7 +81,7 @@ dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 
 
 
-**多重背包**
+### **多重背包**
 
 每个物品有多个，朴素的写法是在0-1背包的基础上加一维，枚举每种物品的数量。无论是二维的写法还是优化成一维前两维的枚举顺序都与0-1背包一致。
 
@@ -87,6 +100,12 @@ class Solution {
     }
 }
 ```
+
+注意循环顺序。
+
+|||
+|---|---|
+|[2585. 获得分数的方法数](https://leetcode.cn/problems/number-of-ways-to-earn-points/)|方案数的时候枚举每个物品的个数从1开始要不然会重复相加|
 
 多重背包的优化 - 二进制优化：
 
@@ -178,7 +197,7 @@ class Solution {
 
 
 
-**混合背包**
+### **混合背包**
 
 混合背包其实就是综合了「01 背包」、「完全背包」和「多重背包」三种传统背包问题。
 
@@ -252,7 +271,7 @@ class Solution {
 
 
 
-**分组背包**
+### **分组背包**
 
 物品分成若干个组，每组中物品只能选一个（组内互斥）：
 
@@ -290,10 +309,10 @@ for (int i = 1; i <= N; i++) {
 ```
 |||
 |---|---|
-|[1155. 掷骰子等于目标和的方法数](https://leetcode.cn/problems/number-of-dice-rolls-with-target-sum/)| 分组背包裸题|
+|[1155. 掷骰子等于目标和的方法数](https://leetcode.cn/problems/number-of-dice-rolls-with-target-sum/)| 分组背包裸题，注意优化了以后统计方案的时候dp[j]=0，第一次要从i-1个组更新过来，如果不置零，就会累加在前面的组内。|
 
 
-**多维背包**
+### **多维背包**
 
 |||
 |---|---|
@@ -301,7 +320,7 @@ for (int i = 1; i <= N; i++) {
 |[879. 盈利计划](https://leetcode.cn/problems/profitable-schemes/)||
 
 
-**树上背包**
+### **树上背包**
 
 树形背包又称为「树上背包」或是「有依赖的背包」，其是「树形 DP」与「分组背包」的结合。
 物品之间的依赖关系形成了一棵树。
