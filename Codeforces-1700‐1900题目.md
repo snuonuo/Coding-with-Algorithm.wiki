@@ -17,3 +17,18 @@
 |题目|题解|
 |---|---|
 |[D - Gargari and Permutations](https://codeforces.com/contest/463/problem/D)|有m个1-n的排列，求他们的最长公共子序列(LCS). <br> 以最后一个序列为基准dp[i]表示以最后一个排列的第i个位置为最后一个数，dp[i]=dp[j]+1,其中j<i,并且剩下的m-1个排列中a[j]的位置都在a[i]前面就可以合法转移。ans=max(dp[i])。|
+
+
+##bitmask
+|题目|题解|
+|---|---|
+|[D - Sum of XOR Functions](https://codeforces.com/contest/1879/problem/D)|求所有连续子数组[l,r]的f(l,r)*(r-l+1)之和，f(l,r)表示[l,r]所有元素的异或和？ <br> 异或前缀和s[r]^s[l-1]=f(l,r), 答案为 \sum (s[r]^s[l-1])*(r-l+1) =s[r]^s[l-1]为1=num*r-num*sum(l-1) 。按位考虑和为k的子数组的个数：cnt[bit][i]表示第bit位，异或和为i的l的数量；sum[bit][i]表示第bit位，异或和为i的l-1的个数；求答案时要*(1<<bit)|
+
+
+
+
+
+
+
+
+
