@@ -1,5 +1,112 @@
 Welcome to the LeetCode wiki!
 
+## [第 402 场周赛](https://leetcode.cn/contest/weekly-contest-402/)
+
+第一题，第二题：[3185. 构成整天的下标对数目 II](https://leetcode.cn/problems/count-pairs-that-form-a-complete-day-ii/)
+
+一个进阶版的两数之和，同模数分组分到一个哈希值上。Python可以直接写成(-i)%24.
+
+```
+ans+=hs[(24-i%24)%24]
+hs[i%24]+=1
+```
+
+第三题：[3186. 施咒的最大总伤害](https://leetcode.cn/problems/maximum-total-damage-with-spell-casting/)
+
+给定一些伤害操作a，使用了伤害ai之后就不能使用ai-1,ai-2,ai+1,ai+2，问最后能打出的最大伤害值是多少？
+
+#### 使用set离散化之后可以当成一个打家劫舍来做，但是这种做法有局限性，如果ai+k和ai-k这样的范围就没法写了。
+
+#### 考虑使用二分/双指针优化的dp，排序，去重之后，dp[i]表示前i个攻击的最大值，转移的时候二分小于等于a[i]-2的位置转移过来。
+
+贴一个双指针版本：
+
+```
+def maximumTotalDamage(self, power: List[int]) -> int:
+        hs=defaultdict(int)
+        for x in power:
+            hs[x]+=x
+        power=list(hs.items())
+        n = len(power)
+        dp = [0] * (n+1)
+        # print(power)
+        power.sort()
+        j=0
+        for i in range(n):
+            while power[j][0]<power[i][0]-2:
+                j+=1
+            dp[i+1] = max(dp[i], power[i][1] + dp[j])
+
+        return dp[-1]
+
+```
+
+
+
+第四题：[3187. 数组中的峰值](https://leetcode.cn/problems/peaks-in-array/)
+
+给一个长度为n的数组，给定q个操作[xi,yi,zi]：xi=1询问[yi,zi]之间的峰值个数（不包括子区间两端点）；xi=2将a[yi]修改为zi。
+
+使用树状数组解决单点修改，区间查询的问题，顺便附上一个LeetCode树状数组的模板。
+
+```
+def countOfPeaks(self, a: List[int], queries: List[List[int]]) -> List[int]:
+        n = len(a)
+        ft = FenwickTree(n)
+
+        # 预处理峰值元素个数
+        for i in range(1, n-1):
+            if a[i] > a[i-1] and a[i] > a[i+1]:
+                ft.update(i, 1)
+
+        # 处理查询
+        results = []
+        for x, y, z in queries:
+            if x == 2:
+                # 重置之前的值
+                for j in range(max(1, y-1), min(y+1, n-2)+1):
+                    if a[j]>a[j-1] and a[j]>a[j+1]:
+                        ft.update(j,-1)
+                a[y]=z
+                # 更新新的值
+                for j in range(max(1, y-1), min(y+1, n-2)+1):
+                    if a[j]>a[j-1] and a[j]>a[j+1]:
+                        ft.update(j,1)
+            else:
+                # 查询区间内的峰值元素个数
+                if z-y<2: results.append(0)
+                else:
+                    results.append(ft.query(z-1) - ft.query(y))
+
+        return results
+
+```
+
+
+树状数组LeetCode专用模板：
+
+```
+class FenwickTree:
+    def __init__(self, n):
+        self.n = n
+        self.tree = [0] * (n+1)
+
+    def update(self, i, val):
+        while i <= self.n:
+            self.tree[i] += val
+            i += i & -i
+
+    def query(self, i):
+        res = 0
+        while i > 0:
+            res += self.tree[i]
+            i -= i & -i
+        return res
+```
+
+
+
+
 ## [第 132 场双周赛](https://leetcode.cn/contest/biweekly-contest-132/)
 
 第一题：[3174. 清除数字](https://leetcode.cn/problems/clear-digits/)
