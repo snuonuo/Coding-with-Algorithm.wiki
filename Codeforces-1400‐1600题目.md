@@ -20,14 +20,12 @@
 
 
 
-
-
 |有正负数求值的问题|这种问题一般分正负考虑，并且绝对值最大最小的那些数也是考量的重点，注意特殊情况0|
 |---|---|
 |[934 A](https://codeforces.com/problemset/problem/934/A)|删除a数组的一个元素，要求最小化ai*bj的最大值。 \br 最大值只在a[0]*b[0] a[0]*b[m-1] a[n-1]*b[0] a[n-1]*b[m-1]中产生，只需要删掉产生最大值的ai即可。|
 |[45I - TCMCF+++](https://codeforces.com/problemset/problem/45/I)| 选择一些数，使得他们的乘积最大（至少选择一个）：选绝对值最大的偶数个负数和所有的正数，其他的不要。|
 
-## 技巧
+## 哈希表
 
 |同余同差哈希表记录状态||
 |---|---|
@@ -36,13 +34,20 @@
 |[C. Torn Lucky Ticket](https://codeforces.com/problemset/problem/1895/C)|使用二维哈希表或者map<pair,int>记录状态，重点在于如何快速划分字符串，并且枚举对称轴时要避免重复统计（当对称轴在整个字符串一侧时只要枚举一次）|
 |[F. You Are So Beautiful](https://codeforces.com/contest/1883/problem/F)|题目有点绕：统计所有的合法区间(l, r)，合法区间指a的子序列a[l,r]（连续）在a中是唯一的子串（不连续） <br> 于是对于每一个合法的(l, r)，al要是最左边的数字al, ar要是最右边的数字ar <br> 对于每个最右边的ar前面有多少个最左边的al就是与他能组成合法(l,r)的数量，对每个最右边的ar都做这样的统计即得到答案。 <br> 这个操作可以使用前缀和+哈希做到 <br> 值得注意的是使用unordered_map TLE了，换成map成功通过。|
 
+|进阶两数之和||
+|---|---|
+|[C. Good Array](https://codeforces.com/problemset/problem/1077/C)|一个数组中的其他元素等于某个元素的和的时候就称为好数组；给一个a数组，删除a的一个下标i使得a成为好数组就称i为好下标。输出所有的好下标。进阶版的两数之和，问现在有没有一个数等于(s-a[i])//2，判断一下特殊情况就是a[i]。|
 
+
+## 前后缀
 |前缀后缀||
 |---|---|
 |[C. Theofanis' Nightmare](https://codeforces.com/problemset/problem/1903/C)| 将一个数组拆分成k个子数组使得$$\sum_{i=1}^{k}{i*part_i}$$最大，求这个最大和。<br> 上述和可以拆分成后缀表达的形式：即sum=suf[1]+suf[2]+...+suf[k-1]+suf[k],其中下标是每一个子集的最左边元素下标（简单的数学变换）,于是只要枚举每个位置是否要作为某个划分的最左边下标即可，这取决于他是否大于0，只有大于0的值才会给答案做贡献！ <br> 最后要知道suf[1]是必须要算进答案里的，以保证前面的值不会丢失。 |
 |[1178B - WOW Factor](https://codeforces.com/problemset/problem/1178/B)|经典前后缀分解，前缀记录有多少个"w"，后缀记录有多少个"W"，枚举每一个"o"的位置i:ans=ans+pre[i]*suf[i]|
-|||
 
+
+
+## bitmask
 |bitmask||
 |---|---|
 |[Iva & Pav](https://codeforces.com/problemset/problem/1878/E)| 给定q个询问，每个询问给定l和k，问f(l,r)>=k的最大的r, 其中f(l,r)表示[l,r]所有元素相与。 <br> 首先，对于每一的二进制位统计l之后一段连续的1的长度，表示这一位从l开始最大可以保留到哪儿（倒序枚举）。然后，对于每一个询问，都进行二分答案，对于二分的答案mid，如果每一位bit如果len[bit]>=mid-l+1，就贡献到答案中，如果答案大于k说明mid是一个合法的答案。|
@@ -60,6 +65,14 @@
 |[C. Smilo and Monsters](https://codeforces.com/problemset/problem/1891/C)|杀n堆怪兽，两种杀法：1.一个一个杀 2.放大招杀，大招x是累计前面第一种方式杀掉怪兽的个数; <br> 最少操作数：一半一个一个杀，另一半放大招杀；但是由于放大招只能杀同一堆怪兽，因此一次性杀死最多的怪兽是更优的； <br> 考虑贪心的从后枚举要用大招杀死的怪兽堆j，要尽可能的把大堆怪兽不浪费大招的情况下杀死 <br> 于是考虑使用另一个指针i从前往后枚举积攒大招，判断大招如果不能杀死j堆，就累加a[i]; 如果 积攒的大招+a[i] 超过了a[j]能就杀一部分a[i]刚好满足杀死a[j]；一堆杀完了指针就往对向移动直至ij相遇 <br> 最后要特判i==j的情况：先放大招杀死x，再将剩余的分成两部分一部分一个个杀一部分放大招杀，这里要特判只剩下1个的情况，只剩下1答案+1，否则+剩下一半+1|
 |[G1. Dances (Easy version)](https://codeforces.com/problemset/problem/1883/G1)|同时删掉a,b序列中的两个数字（分别删掉任意一个）使得最后ai<bi的最小操作次数 <br> 排序之后，将最小的a值与第一个比他大的b值配对，遍历一遍，最后不能配对的就是必须删掉的，也就是满足题意的最小操作次数。(在两个序列上使用双指针 有序数组配对两个指正都只会向前移动后)|
 |[C. Cellular Network](https://codeforces.com/problemset/problem/702/C)|基站覆盖村庄；多指针滑动窗口,枚举第一个数组的每个位置求离他最近的左边和右边两个基站的坐标l,r，ans=max(min((a[i]-b[l]),(b[r]-a[i])))|
+
+## 二分
+
+|||
+|---|---|
+|[D. Jumping Through Segments](https://codeforces.com/problemset/problem/1907/D)|每次跳x，问最小的x能从第一个线段跳到最后一个线段 <br> 二分答案，check答案：a,b记录最小值和最大值，a=max(a-mid,l[i]), b=max(b+mid, r[i]) |
+|[C. Schedule Management](https://codeforces.com/contest/1701/problem/C)|给定n,m表示有n个工人要完成m个任务，给定a数组，ai表示第i个任务是a[i]这名工人擅长的，其他工人都不擅长；擅长的任务要1时间完成，不擅长的任务要2时间完成；求完成所有任务的最少时间。 二分答案：check的时候从头到尾遍历一遍，记录两个值：一个是剩余劳动时间a，一个是某些工人不能在答案时间内完成任务的总时间b，只要a>=b*2就说明答案合法。|
+|[E. Tracking Segments](https://codeforces.com/problemset/problem/1843/E)|给定 n和k，初始长度为n的数组全部是0，给定k个区间左右端点l, r; 给定m个操作，每个操作给定一个下标i，表示即将下标i的位置变成1； m个操作是顺序的，问最少操作多少次的时候可以使得k个区间中至少有一个是优美的（意味着区间中1的个数大于0的个数）| 二分答案，每次check的时候使用，统计一遍1的前缀和sum，然后再判断一遍每个区间的1的个数(sum[r]-sum[l-1])*2 > (r-l+1)的就好了。经典二分 |
 
 ## 数据结构
 
@@ -79,23 +92,17 @@
 |[Effects of Anti Pimples](https://codeforces.com/problemset/problem/1876/B)| 选择一些a[i]涂黑，然后将所有图黑的a[i]的倍数全部涂黑，然后记这样一次操作的值为所有被涂黑的最大值，然后统计所有涂黑方案的值的和。 <br>  ans=sum(a[i]*num[i])， a[i]为被涂黑的最大值，其他的被涂黑的值怎么选呢？首先必须全部比a[i]小，然后他们的倍数没有比a[i]大的，这样的数一共有k个，然后num[i]=2^k.|
 |[C. Watering an Array](https://codeforces.com/contest/1917/problem/C)|求数组中乘积最小的triplet个数<br> 重要的是x个a, y个b，z个c，有多少种组合（a<=b<=c）？ 这个的话就分类讨论一下，x>=3就说明全相等:x*(x-1)*(x-2)/6; x=2就说明前两个固定了:z;  x=1再按照上边思路讨论剩下两个是否相等。|
 
-|数位||
-|---|---|
-|[1907E - Good Triples](https://codeforces.com/contest/1907/problem/E)|给一个n，问有多少个triplet(a,b,c)使得，三数之和为n，digtsum(a)+digtsum(b)+digtsum(c)=digtsum(n) <br> 观察可得如果三个数每一位分别考虑，如果某一位和进位了则永远不可能和他们和的digtsum相等。 于是每一位可以单独考虑，枚举每一位可能的a和b，然后各个位数互不影响乘法原理。|
-
-
 |复杂度计算||
 |---|---|
 |[B - Pleasant Pairs](https://codeforces.com/contest/1541/problem/B)|每个元素都互不相同，因此枚举的时候复杂度不会超过O(nlongn)|
 
 
-## 二分
-
-|||
+## digit
+|数位||
 |---|---|
-|[D. Jumping Through Segments](https://codeforces.com/problemset/problem/1907/D)|每次跳x，问最小的x能从第一个线段跳到最后一个线段 <br> 二分答案，check答案：a,b记录最小值和最大值，a=max(a-mid,l[i]), b=max(b+mid, r[i]) |
-|[C. Schedule Management](https://codeforces.com/contest/1701/problem/C)|给定n,m表示有n个工人要完成m个任务，给定a数组，ai表示第i个任务是a[i]这名工人擅长的，其他工人都不擅长；擅长的任务要1时间完成，不擅长的任务要2时间完成；求完成所有任务的最少时间。 二分答案：check的时候从头到尾遍历一遍，记录两个值：一个是剩余劳动时间a，一个是某些工人不能在答案时间内完成任务的总时间b，只要a>=b*2就说明答案合法。|
-|[E. Tracking Segments](https://codeforces.com/problemset/problem/1843/E)|给定 n和k，初始长度为n的数组全部是0，给定k个区间左右端点l, r; 给定m个操作，每个操作给定一个下标i，表示即将下标i的位置变成1； m个操作是顺序的，问最少操作多少次的时候可以使得k个区间中至少有一个是优美的（意味着区间中1的个数大于0的个数）| 二分答案，每次check的时候使用，统计一遍1的前缀和sum，然后再判断一遍每个区间的1的个数(sum[r]-sum[l-1])*2 > (r-l+1)的就好了。经典二分 |
+|[1907E - Good Triples](https://codeforces.com/contest/1907/problem/E)|给一个n，问有多少个triplet(a,b,c)使得，三数之和为n，digtsum(a)+digtsum(b)+digtsum(c)=digtsum(n) <br> 观察可得如果三个数每一位分别考虑，如果某一位和进位了则永远不可能和他们和的digtsum相等。 于是每一位可以单独考虑，枚举每一位可能的a和b，然后各个位数互不影响乘法原理。|
+
+
 
 
 ## DP
