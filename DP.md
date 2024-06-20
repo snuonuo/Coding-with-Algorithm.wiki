@@ -4,12 +4,23 @@
 ### LCS
 |||
 |---|---|
-|[1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/) <br> [583. 两个字符串的删除操作](https://leetcode.cn/problems/delete-operation-for-two-strings/)|LCS裸体|
+|[1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/) <br> [583. 两个字符串的删除操作](https://leetcode.cn/problems/delete-operation-for-two-strings/) <br> [1035. 不相交的线](https://leetcode.cn/problems/uncrossed-lines/)|LCS裸体|
+|[1458. 两个子序列的最大点积](https://leetcode.cn/problems/max-dot-product-of-two-subsequences/)|LCS相同的思考方式，选不选nums[i]*nums[j]|
 |[712. 两个字符串的最小ASCII删除和](https://leetcode.cn/problems/minimum-ascii-delete-sum-for-two-strings/) <br> [72. 编辑距离](https://leetcode.cn/problems/edit-distance/)|操作字符串：<br> 注意初始化条件：分别把两个字符串删成空 <br> 只在1上进行三种操作使得s1i变成与s2j相等，三种操作分别对应(i,j-1),(i-1,j),(i-1,j-1)|
-|||
+|[97. 交错字符串](https://leetcode.cn/problems/interleaving-string/)|dp[i][j][k]表示能否用s1[j]和s2[k]组成s3[i]|
+|[115. 不同的子序列](https://leetcode.cn/problems/distinct-subsequences/)|t在s子序列中出现的次数。等：dp[i][j]=dp[i+1][j]+dp[i][j], 不等：dp[i][j]=dp[i+1][j]|
+|[1092. 最短公共超序列](https://leetcode.cn/problems/shortest-common-supersequence/)|LCS变形，最短公共超序列|
+
 
 
 ### LIS
+
+|||
+|---|---|
+|[300. 最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/) <br> [2826. 将三个组排序](https://leetcode.cn/problems/sorting-three-groups/)|经典LIS，要会nlogn做法|
+|||
+|||
+|||
 
 
 ### 
