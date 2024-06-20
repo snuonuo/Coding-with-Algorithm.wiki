@@ -17,6 +17,7 @@
 |题目|题解|
 |---|---|
 |[D - Gargari and Permutations](https://codeforces.com/contest/463/problem/D)|有m个1-n的排列，求他们的最长公共子序列(LCS). <br> 以最后一个序列为基准dp[i]表示以最后一个排列的第i个位置为最后一个数，dp[i]=dp[j]+1,其中j<i,并且剩下的m-1个排列中a[j]的位置都在a[i]前面就可以合法转移。ans=max(dp[i])。是一个 O(mn^2)的做法，保存id[i][j]表示第i个序列中第j个数的位置，每次花O(m)的时间check id数组是否对于所有m个排列j在i前面，这样才可以合法转移。|
+||给一棵n个节点的树，每个点是C,S,P; 现在要将S和P分开，至少要对这个树切多少刀。 <br> 一开始考虑使用从叶子节点开始的拓扑排序，发现只能找到可行解无法找到最优解。<br> 考虑使用树DP，dp[u][0]=sum(min(dp[son][0],dp[son][1]+1)), dp[u][1]=sum(min(dp[son][1],sp[son][0]+1))。|
 
 
 ## bitmask
