@@ -17,8 +17,8 @@
 
 |||
 |---|---|
-|[300. 最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/) <br> [2826. 将三个组排序](https://leetcode.cn/problems/sorting-three-groups/)|经典LIS，要会nlogn做法|
-|||
+|[300. 最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/) <br> [2826. 将三个组排序](https://leetcode.cn/problems/sorting-three-groups/) <br> [1964. 找出到每个位置为止最长的有效障碍赛跑路线](https://leetcode.cn/problems/find-the-longest-valid-obstacle-course-at-each-position/)|经典LIS，要会nlogn做法 <br> 求方案数，倒着回去，跟背包找方案数差不多| 
+|[1671. 得到山形数组的最少删除次数](https://leetcode.cn/problems/minimum-number-of-removals-to-make-mountain-array/)|经典LIS + 前后缀分解|
 |||
 |||
 
