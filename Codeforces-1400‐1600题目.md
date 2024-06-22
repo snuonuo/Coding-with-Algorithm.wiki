@@ -90,9 +90,10 @@
 
 |||
 |---|---|
-|[D. In Love](https://codeforces.com/problemset/problem/1883/D)| 判断是否存在重叠的区间：只需要记录所有区间左端点maxl的最大值和所有区间右端点的最小值minr,如果maxl>minr就代表不存在重合的区间。 <br> 于是现在的问题变成了如何快速的维护一堆数的最大值和最小值，并且还要支持插入删除操作。 <br> 最先想到的是priority_queue存最值和支持插入操作，unordered_map辅助维护删除操作。 <br> 一个之前不会用的STL容器：multiset<int>他可以支持插入删除并且自己是有序的，为这道题量身定制。|
+|[D. In Love](https://codeforces.com/problemset/problem/1883/D)| 给定n个操作，加入一个区间或者删除一个区间，操作之后输出是否存在重叠的区间：只需要记录所有区间左端点maxl的最大值和所有区间右端点的最小值minr,如果maxl>minr就代表不存在重合的区间。 <br> 于是现在的问题变成了如何快速的维护一堆数的最大值和最小值，并且还要支持插入删除操作。 <br> 最先想到的是priority_queue存最值和支持插入操作，unordered_map辅助维护删除操作。 <br> 一个之前不会用的STL容器：multiset<int>他可以支持插入删除并且自己是有序的，为这道题量身定制。|
 |[923B - Producing Snow](https://codeforces.com/problemset/problem/923/B)|第i天造v[i]大小的雪人，第i天每个雪人融化t[i]大小，输出每天一共融化多少雪人体积? <br> 使用小根堆记录雪人大小，因为不方便修改堆里的元素，使用s维护堆里的雪人累计融化了多少，每次将剩余体积<=s+t[i]的弹出加到答案里，剩下的雪人每个对答案贡献t[i]。 后放入堆的时候要操作一下+s，表示前面的累计融化的s对后面才堆好的雪人不影响。|
-|[650A - Watchmen](https://codeforces.com/problemset/problem/650/A)|统计一堆点，有多少对欧氏距离=曼哈顿距离：就是横纵坐标相等的点对有多少对，但是这里涉及重复统计的问题：要让每个点对x和y同时相等（就是在同一个位置）的点数减掉，因此要多加一个map统计每个位置重复的点对个数。|
+|[650A - Watchmen](https://codeforces.com/problemset/problem/650/A)|统计一堆点，有多少对欧氏距离=曼哈顿距离：就是沿坐标轴上的点对有多少对，使用hash表统计同一个x,y的点数；但是这里涉及重复统计的问题：要让每个点对x和y同时相等（就是在同一个位置）的点数减掉，因此要多加一个map统计每个位置重复的点对个数。|
+|[Permutation of Rows and Columns](https://codeforces.com/problemset/problem/1980/E)|有一个n*m的排列放置在n*m的矩阵中，一个a矩阵，一个b矩阵，问能不能通过交换一些行，交换一些列，使得a==b。 <br> 思维简单只有800，只要判断一下在a中在同行的元素是否在b中还是同行的，并且在a中在同列的元素是否在b中还是同列的即可。<br> 如何实现呢？ 使用map+set统计：将a和b中元素分别放到行和列作为key的map中；遍历一遍排列元素i，stx[posx1[i]].insert(posx2[i]),即表示所有在第一个矩阵中是posx1[i]的元素i在矩阵b中都得是posx2[i]，于是每个set stx[i]和sty[i]的元素个数都得是1，否则就是不能。|
 
 
 
