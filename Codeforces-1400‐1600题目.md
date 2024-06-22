@@ -15,6 +15,7 @@
 |[845C - Two TVs](https://codeforces.com/problemset/problem/845/C)|问能否将n个闭区间分成两组互不相交的集合？ 先按照左端点排序，后面再挨着判断是否能加入集合1，不能则判断是否能加入集合2，这两个集合由于排序之后是有序的，因此状态只取决于最后一个闭区间的右端点，所以不存在什么策略，就是简单的遍历一遍看每个闭区间合不合法就结束了。|
 |[1978D - Elections](https://codeforces.com/contest/1978/problem/D)|n个候选人，每个人有ai个粉丝给他投票，另外有c个人会投给票最少的人，候选人弃权之后他的粉丝数会加到c上。现在要求让每个人赢至少指定多少个候选人弃权。 <br> 1. 如果一个人本来 就能赢，答案是指定0人弃权。 2. 如果一个人一开始不能赢，至少要将所有比他小的候选人弃权，这样他的值才能增加（c只会加给最小值）。 3. 如果还不能赢，就让最大值弃权加过来c上，这样一定能赢了（最大值加过来了，最大值本来就比其他剩下的所有值都大）。将数组排序之后，答案是: 0->i-1->i.|
 
+
 |全排列构造||
 |---|---|
 |[1978C - Manhattan Permutations](https://codeforces.com/contest/1978/problem/C)|求一个n的全排列，使得\sum(abs(pi-i))=k。<br> 1. k是奇数不可能 2. k大于[n,n-1,...,1]排列的和不可能，这是最大能构造出来的值。 <br> 3. 其他值都可能，3.1 1与x(2<=x<=n)交换可以构造出所有[2,2*(n-1)]之间的偶数; 3.2 2与x(2<=x<=n)交换可以构造出所有[2,2*(n-3)]之间的偶数;... 所有[2, mx]之间的偶数都可以被构造出来。| 
@@ -85,6 +86,7 @@
 |[D. Jumping Through Segments](https://codeforces.com/problemset/problem/1907/D)|每次跳x，问最小的x能从第一个线段跳到最后一个线段 <br> 二分答案，check答案：a,b记录最小值和最大值，a=max(a-mid,l[i]), b=max(b+mid, r[i]) |
 |[C. Schedule Management](https://codeforces.com/contest/1701/problem/C)|给定n,m表示有n个工人要完成m个任务，给定a数组，ai表示第i个任务是a[i]这名工人擅长的，其他工人都不擅长；擅长的任务要1时间完成，不擅长的任务要2时间完成；求完成所有任务的最少时间。 二分答案：check的时候从头到尾遍历一遍，记录两个值：一个是剩余劳动时间a，一个是某些工人不能在答案时间内完成任务的总时间b，只要a>=b*2就说明答案合法。|
 |[E. Tracking Segments](https://codeforces.com/problemset/problem/1843/E)|给定 n和k，初始长度为n的数组全部是0，给定k个区间左右端点l, r; 给定m个操作，每个操作给定一个下标i，表示即将下标i的位置变成1； m个操作是顺序的，问最少操作多少次的时候可以使得k个区间中至少有一个是优美的（意味着区间中1的个数大于0的个数）| 二分答案，每次check的时候使用，统计一遍1的前缀和sum，然后再判断一遍每个区间的1的个数(sum[r]-sum[l-1])*2 > (r-l+1)的就好了。经典二分 |
+|[Final Boss](https://codeforces.com/problemset/problem/1985/F)|有n种攻击，每种攻击值为ai，冷却时间为ci，boss血为h。每秒可以使用所有不冷却的攻击进行攻击，问打死boss要多少秒？第一次出完sum(a)之后，剩余的血，将a和c绑定后按照c排序，二分答案，每次从时间短的地方往后枚举，mid时间内可以使用sum((mid/ci)*ai)，如果可以打死boss就是合法答案返回true否则返回false。|
 
 ## 数据结构
 
@@ -114,6 +116,7 @@
 |数位||
 |---|---|
 |[1907E - Good Triples](https://codeforces.com/contest/1907/problem/E)|给一个n，问有多少个triplet(a,b,c)使得，三数之和为n，digtsum(a)+digtsum(b)+digtsum(c)=digtsum(n) <br> 观察可得如果三个数每一位分别考虑，如果某一位和进位了则永远不可能和他们和的digtsum相等。 于是每一位可以单独考虑，枚举每一位可能的a和b，然后各个位数互不影响乘法原理。|
+|[D-Function](https://codeforces.com/problemset/problem/1985/G)|问10^l到10^r之间有多少数满足：D(kn)=k*D(n)，D(x)表示x的所有数位和。<br>  只有每一位都满足：digit*k<=9就好了，每一位的选择范围是9/k，然后乘法原理。|
 
 
 
