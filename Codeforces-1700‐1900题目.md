@@ -25,7 +25,10 @@
 |---|---|
 |[D - Sum of XOR Functions](https://codeforces.com/contest/1879/problem/D)|求所有连续子数组[l,r]的f(l,r)*(r-l+1)之和，f(l,r)表示[l,r]所有元素的异或和？ <br> 异或前缀和s[r]^s[l-1]=f(l,r), 答案为 \sum (s[r]^s[l-1])*(r-l+1) =num=s[r]^s[l-1]为1的l的数量=num*r-num*sum(l-1) 。按位考虑和为k的子数组的个数：cnt[bit][i]表示第bit位，异或和为i的l的数量；sum[bit][i]表示第bit位，异或和为i的l-1的个数；求答案时要*(1<<bit)|
 
-
+## 数据结构
+|||
+|---|---|
+|[Maximize the Largest Component (Easy Version)](https://codeforces.com/problemset/problem/1985/H1)|有一个n*m的grid，是.和#。现在要选择一行或者一列全部变成#，使得#联通块最大。<br> 使用并查集来统计每个联通块的size和编号（编号就是father的序号）。然后O(n+m)枚举每一行和每一列，用set存起来这一行/列能连起来的联通块编号，最后统计一下size的和。 这题目还有一个hard version,写到2000+里了。|
 
 
 
