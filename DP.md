@@ -15,7 +15,7 @@
 
 ### LIS
 
-|||
+|题目||
 |---|---|
 |[300. 最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/) <br> [2826. 将三个组排序](https://leetcode.cn/problems/sorting-three-groups/) <br> [1964. 找出到每个位置为止最长的有效障碍赛跑路线](https://leetcode.cn/problems/find-the-longest-valid-obstacle-course-at-each-position/)|经典LIS，要会nlogn做法 <br> 求方案数，倒着回去，跟背包找方案数差不多| 
 |[1671. 得到山形数组的最少删除次数](https://leetcode.cn/problems/minimum-number-of-removals-to-make-mountain-array/)|经典LIS + 前后缀分解|
@@ -23,7 +23,21 @@
 |||
 
 
-### 
+### 多维线性dp
+一般地，定义状态dp[i][j]表示前i个/次, 操作了/一共j次。
+
+|题目||
+|---|---|
+|[2400. 恰好移动 k 步到达某一位置的方法数目](https://leetcode.cn/problems/number-of-ways-to-reach-a-position-after-exactly-k-steps/)| 从start每次向左或者向右移动1，恰好移动k次到end的方案数。 <br> dp[i]表示移动到位置i的方案数，由于是无限数轴要离散化一下。然后外层枚举i:k，内层遍历第i-1次的位置u能转移的方案。dp[u+1]+=dp[u],dp[u-1]+=dp[u]|
+|[1269. 停在原地的方案数](https://leetcode.cn/problems/number-of-ways-to-stay-in-the-same-place-after-some-steps/)|本质上和上题一模一样。<br> 虽然数组长度有范围，但是枚举到1e6会超时，同样使用map来存，因为steps<500，map中的数对不会超过500条。 <br> 关于要不要重置ans数组，上一题不能停在原地因此要重置ans为0, 这题可以停在原地不用重置ans，要保留停住不走的结果。|
+|[2370. 最长理想子序列](https://leetcode.cn/problems/longest-ideal-subsequence/)|dp[i]表示以i=ord(s[i])-ord('a')结尾的子序列最长是多少. 满足abs(j-ord(s[i])<=k的都可以转移过来。记得复制数组。 注意python复制，浅拷贝，深拷贝的区别。|
+|[3122. 使矩阵满足条件的最少操作次数](https://leetcode.cn/problems/minimum-number-of-operations-to-satisfy-conditions/)|将矩阵的每一列变成相同的数，相邻行变成不同数的最小操作次数，改变一个格子称为操作一次。 <br> 枚举n列，第i列只与前一列的状态有关，dp[j]表示前i列变成j的最小操作次数。ans[j]=min(ans[j], dp[k]+x[i][j]) ,k≠j。|
+|[576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|在m*n的grid中从起始位置将球移出grid的方案数，最多能移maxMove次。<br> 与前面题一样枚举maxMove，dp[j]表示移动到(j//n, j%n)位置的方案数。 因为是最多枚举maxMove次，遍历i时，超出范围就ans+=dp[j]|
+|||
+
+|||
+|---|---|
+|||
 
 
 
