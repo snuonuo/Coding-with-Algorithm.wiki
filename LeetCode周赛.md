@@ -1,5 +1,45 @@
 Welcome to the LeetCode wiki!
 
+## [第 403 场周赛](https://leetcode.cn/contest/weekly-contest-403/)
+
+第三题：[100337. 最大化子数组的总成本](https://leetcode.cn/problems/maximize-total-cost-of-alternating-subarrays/)
+
+cost(l, r) = nums[l] - nums[l + 1] + ... + nums[r] * (−1)r − l，
+将数组分成若干部分，每一部分cost按照上述公式计算，问最大cost和是多少？
+
+状态机DP：
+
+dp[i][0]表示第i个数在奇数位置(+)的最大cost;
+
+dp[i][1]表示第i个数在偶数位置(-)的最大cost.
+
+dp[i][0]=max(dp[i-1][0], dp[i-1][1])+nums[i];
+
+dp[i][1]=dp[i-1][0]-nums[i].
+
+
+第四题：[3197. 包含所有 1 的最小矩形面积 II](https://leetcode.cn/problems/find-the-minimum-area-to-cover-all-ones-ii/)
+
+0-1矩形，用恰好三个矩形把所有的1覆盖掉，求这样三个矩形的最小面积和。
+
+![image](https://github.com/snuonuo/Coding-with-Algorithm/assets/59784931/7ae006a7-a102-4ffa-b329-8b279c7138df)
+
+如图所示6种情况，分别枚举两个分割线，然后在3个区域内分别找最小的矩形就好了。
+
+大模拟题。
+
+## [第 133 场双周赛](https://leetcode.cn/contest/biweekly-contest-133/)
+
+第四题：[100333. 统计逆序对的数目](https://leetcode.cn/problems/count-the-number-of-inversions/)
+
+一个多维线性DP，之前没有做过的类型，有点困难。0-(n-1)的排列，满足(endi,cnti)：前缀[0,endi]有cnti个逆序对。求所有可能的排列方案数。
+
+dp[i][j]表示，使用前i个数组成j个逆序对的方案数；
+
+如果i-1下标没有限制：dp[i][j]=sum(dp[i-1][j-k])； 
+
+如果i-1下标有限制：dp[i][j]=dp[i-1][r]
+
 ## [第 402 场周赛](https://leetcode.cn/contest/weekly-contest-402/)
 
 第一题，第二题：[3185. 构成整天的下标对数目 II](https://leetcode.cn/problems/count-pairs-that-form-a-complete-day-ii/)
