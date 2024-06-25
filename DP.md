@@ -28,7 +28,8 @@
 |---|---|
 |[3148. 矩阵中的最大得分](https://leetcode.cn/problems/maximum-difference-score-in-a-grid/)|求grid中 右下某个值-左上某个值的最大差值。 <br> 统计左上矩阵的最小值.|
 |[221. 最大正方形](https://leetcode.cn/problems/maximal-square/)|dp[l,i,j]表示边长为l,右下角坐标为(i,j)的正方形是否存在 <br> 不用dp，直接前缀和数组判断一遍就好了。|
-|||
+|[2088. 统计农场中肥沃金字塔的数目](https://leetcode.cn/problems/count-fertile-pyramids-in-a-land/)|问有多少个正/倒三角形。<br> 只需要考虑有多少个正三角，翻转矩阵之后做两遍就好了。 <br> dp[i][j]表示以(i,j)为顶点的正三角. <br> grid[i][j]==1: dp[i][j]=min(dp[i+1][j-1], dp[i+1][j], dp[i+1][j+1])+1, ans+=dp[i][j]-1 <br> grid[i][j]==0, dp[i][j]=0了。其实很简单，但是由于是个异形问题让人一开始摸不着头脑。|
+
 
 ## 多维线性dp
 一般地，定义状态dp[i][j]表示前i个/次, 操作了/一共j次。
