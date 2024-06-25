@@ -19,11 +19,16 @@
 |---|---|
 |[300. 最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/) <br> [2826. 将三个组排序](https://leetcode.cn/problems/sorting-three-groups/) <br> [1964. 找出到每个位置为止最长的有效障碍赛跑路线](https://leetcode.cn/problems/find-the-longest-valid-obstacle-course-at-each-position/)|经典LIS，要会nlogn做法 <br> 求方案数，倒着回去，跟背包找方案数差不多| 
 |[1671. 得到山形数组的最少删除次数](https://leetcode.cn/problems/minimum-number-of-removals-to-make-mountain-array/)|经典LIS + 前后缀分解|
-|||
+|[1277. 统计全为 1 的正方形子矩阵](https://leetcode.cn/problems/count-square-submatrices-with-all-ones/)|与上题一模一样|
 |||
 
 
 ## 子矩形
+|||
+|---|---|
+|[3148. 矩阵中的最大得分](https://leetcode.cn/problems/maximum-difference-score-in-a-grid/)|求grid中 右下某个值-左上某个值的最大差值。 <br> 统计左上矩阵的最小值.|
+|[221. 最大正方形](https://leetcode.cn/problems/maximal-square/)|dp[l,i,j]表示边长为l,右下角坐标为(i,j)的正方形是否存在 <br> 不用dp，直接前缀和数组判断一遍就好了。|
+|||
 
 ## 多维线性dp
 一般地，定义状态dp[i][j]表示前i个/次, 操作了/一共j次。
@@ -57,7 +62,7 @@
 |逆序对||
 |---|---|
 |[1420. 生成数组](https://leetcode.cn/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/)|长度为i的花费为s的最大值为j的方案数：f[i][s][j] = f[i - 1][s][j] * j + f[i - 1][s - 1][j0]|
-|[629. K 个逆序对数组](https://leetcode.cn/problems/k-inverse-pairs-array/)|定义f[i][j]为考虑使用数值 [1,i]，凑成逆序对数量恰好为j的数组个数。不优化的O(n^2k)复杂度十分好想，但是过不了要优化。加上前缀和优化：f[i][j]=f[i][j-1]+f[i-1][j-1]-f[i-1][j-i]. 答案是f[n][k]|
+|[629. K 个逆序对数组](https://leetcode.cn/problems/k-inverse-pairs-array/)|定义f[i][j]为考虑使用数值 [1,i]，凑成逆序对数量恰好为j的数组个数。不优化的O(n^2k)复杂度十分好想，但是过不了要优化。加上前缀和优化：f[i][j]=f[i][j-1]+f[i-1][j]-f[i-1][j-i]. 答案是f[n][k]|
 |||
 
 
