@@ -1,7 +1,7 @@
 
-## 线性DP
+# 线性DP
 
-### LCS
+## LCS
 |||
 |---|---|
 |[1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/) <br> [583. 两个字符串的删除操作](https://leetcode.cn/problems/delete-operation-for-two-strings/) <br> [1035. 不相交的线](https://leetcode.cn/problems/uncrossed-lines/)|LCS裸体|
@@ -13,7 +13,7 @@
 
 
 
-### LIS
+## LIS
 
 |题目||
 |---|---|
@@ -23,7 +23,9 @@
 |||
 
 
-### 多维线性dp
+## 子矩形
+
+## 多维线性dp
 一般地，定义状态dp[i][j]表示前i个/次, 操作了/一共j次。
 
 |题目||
@@ -69,11 +71,11 @@
 
 
 
-## 背包DP
+# 背包DP
 
 求方案数的时候，特别注意初始化条件和循环枚举的次数和范围，非常注意细节，不重不漏。
 
-### **0-1背包**
+## **0-1背包**
 
 dp[i][j] 表示使用了前i个物品，占用了j体积的最大价值：dp[i][j]=max(dp[i-1][j],dp[i-1][j-v[i]]+w[i])
 
@@ -101,7 +103,7 @@ dp[j] 表示使用了体积j所获得的最大价值：dp[j]=max(dp[j], dp[j-v[i
 |--|--|
 |[3181. 执行操作可获得的最大总奖励 II](https://leetcode.cn/problems/maximum-total-reward-using-operations-ii/)|写出0-1背包之后使用bitset优化|
 
-### **完全背包**
+## **完全背包**
 
 dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 
@@ -122,7 +124,7 @@ dp[i][j]=max(dp[i-1][j],dp[i][j-v[i]]+w[i])
 
 
 
-### **多重背包**
+## **多重背包**
 
 每个物品有多个，朴素的写法是在0-1背包的基础上加一维，枚举每种物品的数量。无论是二维的写法还是优化成一维前两维的枚举顺序都与0-1背包一致。
 
@@ -238,7 +240,7 @@ class Solution {
 
 
 
-### **混合背包**
+## **混合背包**
 
 混合背包其实就是综合了「01 背包」、「完全背包」和「多重背包」三种传统背包问题。
 
@@ -312,7 +314,7 @@ class Solution {
 
 
 
-### **分组背包**
+## **分组背包**
 
 物品分成若干个组，每组中物品只能选一个（组内互斥）：
 
@@ -353,7 +355,7 @@ for (int i = 1; i <= N; i++) {
 |[1155. 掷骰子等于目标和的方法数](https://leetcode.cn/problems/number-of-dice-rolls-with-target-sum/)| 分组背包裸题，注意优化了以后统计方案的时候dp[j]=0，第一次要从i-1个组更新过来，如果不置零，就会累加在前面的组内。|
 
 
-### **多维背包**
+## **多维背包**
 
 |||
 |---|---|
@@ -361,7 +363,7 @@ for (int i = 1; i <= N; i++) {
 |[879. 盈利计划](https://leetcode.cn/problems/profitable-schemes/)||
 
 
-### **树上背包**
+## **树上背包**
 
 树形背包又称为「树上背包」或是「有依赖的背包」，其是「树形 DP」与「分组背包」的结合。
 物品之间的依赖关系形成了一棵树。
@@ -374,7 +376,7 @@ for (int i = 1; i <= N; i++) {
 
 
 
-## 区间DP
+# 区间DP
 
 注意区间DP的写法：
 
@@ -392,7 +394,7 @@ for (int i = 1; i <= N; i++) {
 | [1039. 多边形三角剖分的最低得分](https://leetcode.cn/problems/minimum-score-triangulation-of-polygon/) <br> [312. 戳气球](https://leetcode.cn/problems/burst-balloons/) <br> [1547. 切棍子的最小成本](https://leetcode.cn/problems/minimum-cost-to-cut-a-stick/) <br> [1000. 合并石头的最低成本](https://leetcode.cn/problems/minimum-cost-to-merge-stones/)| 模板题 <br> <br> f[l][r]=max(f[l][k-1]+f[k+1][r]+nums[k]*nums[l-1]*nums[r+1]) <br> <br> f[i][j] = min(f[i][j], f[i][k - 1] + f[k + 1][j])+cuts[j + 1] - cuts[i - 1]; <br> <br> 跟切棍子一样的状态转移方程，但是要隔k个枚举而不是挨着枚举。|
 
 
-## 状压DP
+# 状压DP
 | 题目 | 题解 |
 |---|---|
 |[526. 优美的排列](https://leetcode.cn/problems/beautiful-arrangement/)|简单的状压DP（更像是二进制记录状态的DFS），用二进制位来代表选过的数字|
@@ -404,7 +406,7 @@ for (int i = 1; i <= N; i++) {
 
 
 
-## 状态机DP
+# 状态机DP
 | 题目 | 题解 | 
 |---|---|
 |[198. 打家劫舍](https://leetcode.cn/problems/house-robber/) <br> [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/) <br> [740. 删除并获得点数](https://leetcode.cn/problems/delete-and-earn/) <br> [978. 最长湍流子数组](https://leetcode-cn.com/problems/longest-turbulent-subarray/) | 经典选子序列问题：每个位置选或不选 <br> <br>打家劫舍变形题目 <br> 每个位置分情况的打家劫舍（状态方程怎么选取决于与上一个元素的大小比较）| 
@@ -414,7 +416,7 @@ for (int i = 1; i <= N; i++) {
 |[790. 多米诺和托米诺平铺](https://leetcode.cn/problems/domino-and-tromino-tiling/)|在序列的基础上每个位置有特殊的状态，他可以由前面的序列状态转移过来|
 |[801. 使序列递增的最小交换次数](https://leetcode.cn/problems/minimum-swaps-to-make-sequences-increasing/)|在两个数组上状态机dp, 考虑好限制条件就好了|
 
-## 数位DP
+# 数位DP
 | 题目 | 题解 | 
 |---|---|
 |[1012. 至少有 1 位重复的数字](https://leetcode.cn/problems/numbers-with-repeated-digits/)||
@@ -423,7 +425,7 @@ for (int i = 1; i <= N; i++) {
 |[600. 不含连续1的非负整数](https://leetcode.cn/problems/non-negative-integers-without-consecutive-ones/)||
 |[788. 旋转数字](https://leetcode.cn/problems/rotated-digits/)||
 
-## 树形DP
+# 树形DP
 | 题目 | 题解 | 
 |---|---|
 |[124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) <br> [2246. 相邻字符不同的最长路径](https://leetcode.cn/problems/longest-path-with-different-adjacent-characters/)|当前节点作为最高的点统计答案,然后选其中一条链向上传递 | 
@@ -431,7 +433,7 @@ for (int i = 1; i <= N; i++) {
 |[834. 树中距离之和](https://leetcode.cn/problems/sum-of-distances-in-tree/)| 经典换根DP:从父亲的答案和子树的数量计算转移过来，要首先dfs预处理子树数量|
 
 
-## 博弈论DP
+# 博弈论DP
 | 题目 | 题解 | 
 |  ----  | ----  | 
 | [464. 我能赢吗](https://leetcode.cn/problems/can-i-win/description/) <br> [913. 猫和老鼠](https://leetcode.cn/problems/cat-and-mouse/description/)<br>[1728. 猫和老鼠 II](https://leetcode.cn/problems/cat-and-mouse-ii/description/) | 1.记忆化搜索 2.博弈论  [题解](https://leetcode.cn/problems/can-i-win/solutions/2497390/ji-yi-hua-sou-suo-dpbo-yi-lun-by-shen-nu-8uxt/) <br> [官方题解](https://leetcode.cn/problems/cat-and-mouse/solutions/1190205/mao-he-lao-shu-by-leetcode-solution-444x/)->朴素的写法已经超时了，要用toposort后面再回来写,猫和老II也是用拓扑排序实现的后面再写| 
