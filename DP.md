@@ -35,8 +35,17 @@
 |[576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|在m*n的grid中从起始位置将球移出grid的方案数，最多能移maxMove次。<br> 与前面题一样枚举maxMove，dp[j]表示移动到(j//n, j%n)位置的方案数。 因为是最多枚举maxMove次，遍历i时，超出范围就ans+=dp[j]|
 |||
 
-|||
+
+|带条件跳转（不带条件是排列）||
 |---|---|
+|[403. 青蛙过河](https://leetcode.cn/problems/frog-jump/)|每次跳只能跳到石头上，上次跳了k,这次只能跳k,k-1,k+1，问能不能从第一个石头到最后一个石头。 <br> dfs(i,j)表示现在在哪儿，用了j次跳过来。|
+|[1575. 统计所有可行路径](https://leetcode.cn/problems/count-all-possible-routes/)|从start出发有fuel燃料，问能到finish的方案数。 <br> 初始化：dp[finish][i]=1, 答案：dp[start][fuel]|
+|||
+
+|转移时有限制条件||
+|---|---|
+|[1223. 掷骰子模拟](https://leetcode.cn/problems/dice-roll-simulation/)|dp[j][k]表示连续抛出了j次i的方案数 <br> dp[j][0]=sum(dp[l][...]), j!=l <br> dp[j][k]=dp[l][k-1], j==lmk=1...rollMax[j]|
+|[2318. 不同骰子序列的数目](https://leetcode.cn/problems/number-of-distinct-roll-sequences/)|掷n次骰子，相邻数值gcd=1,相等数值距离不小于2.问方案数？  <br> dp[i][j][k]定义为现在面值i,上次面值j,上上次面值k的方案数。这样很难初始化。于是改变状态：f(len, last1, last2)第一维表示长度， dp[0][7][7]=1 7与1-6都互质是满足的条件的起始状态。|
 |||
 
 
