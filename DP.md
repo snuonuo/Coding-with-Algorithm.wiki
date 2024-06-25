@@ -57,7 +57,7 @@
 |逆序对||
 |---|---|
 |[1420. 生成数组](https://leetcode.cn/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/)|长度为i的花费为s的最大值为j的方案数：f[i][s][j] = f[i - 1][s][j] * j + f[i - 1][s - 1][j0]|
-|[629. K 个逆序对数组](https://leetcode.cn/problems/k-inverse-pairs-array/)|定义f[i][j]为考虑使用数值 [1,i]，凑成逆序对数量恰好为j的数组个数。不优化的O(n^2k)复杂度十分好想，但是过不了要优化。加上前缀和优化：只与上一个i-1有关。|
+|[629. K 个逆序对数组](https://leetcode.cn/problems/k-inverse-pairs-array/)|定义f[i][j]为考虑使用数值 [1,i]，凑成逆序对数量恰好为j的数组个数。不优化的O(n^2k)复杂度十分好想，但是过不了要优化。加上前缀和优化：f[i][j]=f[i][j-1]+f[i-1][j-1]-f[i-1][j-i]. 答案是f[n][k]|
 |||
 
 
