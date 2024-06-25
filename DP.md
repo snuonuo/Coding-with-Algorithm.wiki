@@ -40,7 +40,7 @@
 |---|---|
 |[403. 青蛙过河](https://leetcode.cn/problems/frog-jump/)|每次跳只能跳到石头上，上次跳了k,这次只能跳k,k-1,k+1，问能不能从第一个石头到最后一个石头。 <br> dfs(i,j)表示现在在哪儿，用了j次跳过来。|
 |[1575. 统计所有可行路径](https://leetcode.cn/problems/count-all-possible-routes/)|从start出发有fuel燃料，问能到finish的方案数。 <br> 初始化：dp[finish][i]=1, 答案：dp[start][fuel]|
-|||
+|[3154. 到达第 K 级台阶的方案数](https://leetcode.cn/problems/find-number-of-ways-to-reach-the-k-th-stair/)|跳台阶：dfs(i,j,k)表示跳到第i阶台阶，目前可用jump为j, 这一次能不能使用-1操作用k表示。 dfs(1,0,1) <br> 对于这种可以重入的问题，dfs返回时可以使用：res=1 if i==n else 0|
 
 |转移时有限制条件||
 |---|---|
