@@ -28,14 +28,14 @@
 ## 多维线性dp
 一般地，定义状态dp[i][j]表示前i个/次, 操作了/一共j次。
 
-|题目||
+|轮数||
 |---|---|
 |[2400. 恰好移动 k 步到达某一位置的方法数目](https://leetcode.cn/problems/number-of-ways-to-reach-a-position-after-exactly-k-steps/)| 从start每次向左或者向右移动1，恰好移动k次到end的方案数。 <br> dp[i]表示移动到位置i的方案数，由于是无限数轴要离散化一下。然后外层枚举i:k，内层遍历第i-1次的位置u能转移的方案。dp[u+1]+=dp[u],dp[u-1]+=dp[u]|
 |[1269. 停在原地的方案数](https://leetcode.cn/problems/number-of-ways-to-stay-in-the-same-place-after-some-steps/)|本质上和上题一模一样。<br> 虽然数组长度有范围，但是枚举到1e6会超时，同样使用map来存，因为steps<500，map中的数对不会超过500条。 <br> 关于要不要重置ans数组，上一题不能停在原地因此要重置ans为0, 这题可以停在原地不用重置ans，要保留停住不走的结果。|
 |[2370. 最长理想子序列](https://leetcode.cn/problems/longest-ideal-subsequence/)|dp[i]表示以i=ord(s[i])-ord('a')结尾的子序列最长是多少. 满足abs(j-ord(s[i])<=k的都可以转移过来。记得复制数组。 注意python复制，浅拷贝，深拷贝的区别。|
 |[3122. 使矩阵满足条件的最少操作次数](https://leetcode.cn/problems/minimum-number-of-operations-to-satisfy-conditions/)|将矩阵的每一列变成相同的数，相邻行变成不同数的最小操作次数，改变一个格子称为操作一次。 <br> 枚举n列，第i列只与前一列的状态有关，dp[j]表示前i列变成j的最小操作次数。ans[j]=min(ans[j], dp[k]+x[i][j]) ,k≠j。|
 |[576. 出界的路径数](https://leetcode.cn/problems/out-of-boundary-paths/)|在m*n的grid中从起始位置将球移出grid的方案数，最多能移maxMove次。<br> 与前面题一样枚举maxMove，dp[j]表示移动到(j//n, j%n)位置的方案数。 因为是最多枚举maxMove次，遍历i时，超出范围就ans+=dp[j]|
-|||
+
 
 
 |带条件跳转（不带条件是排列）||
@@ -48,7 +48,18 @@
 |---|---|
 |[1223. 掷骰子模拟](https://leetcode.cn/problems/dice-roll-simulation/)|dp[j][k]表示连续抛出了j次i的方案数 <br> dp[j][0]=sum(dp[l][...]), j!=l <br> dp[j][k]=dp[l][k-1], j==lmk=1...rollMax[j]|
 |[2318. 不同骰子序列的数目](https://leetcode.cn/problems/number-of-distinct-roll-sequences/)|掷n次骰子，相邻数值gcd=1,相等数值距离不小于2.问方案数？  <br> dp[i][j][k]定义为现在面值i,上次面值j,上上次面值k的方案数。这样很难初始化。于是改变状态：f(len, last1, last2)第一维表示长度， dp[0][7][7]=1 7与1-6都互质是满足的条件的起始状态。|
+
+|切割/覆盖||
+|---|---|
+|[2209. 用地毯覆盖后的最少白色砖块](https://leetcode.cn/problems/minimum-white-tiles-after-covering-with-carpets/)|s使用n个长度相等的地毯覆盖格子，使得露在外面的白色格子最少<br> f[i][j]表示用i个毯子覆盖前j个格子最小的白色未覆盖块个数。 <br> f[i][j]=min(f[i][j-1]+(floor[j]=='1'), f[i-1][j-carpetLen])|
+|[1444. 切披萨的方案数](https://leetcode.cn/problems/number-of-ways-of-cutting-a-pizza/)|将n*m的披萨切k刀，每一部分都至少有一个苹果的方案数。<br> dfs(c,i,j)表示切了c刀后，还剩下(j+1到m，k+1到n)的方案数. 每次举切的位置，然后二维前缀和判断一下被切走的区域苹果数是否大于1.|
+
+|逆序对||
+|---|---|
+|[1420. 生成数组](https://leetcode.cn/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/)|长度为i的花费为s的最大值为j的方案数：f[i][s][j] = f[i - 1][s][j] * j + f[i - 1][s - 1][j0]|
+|[629. K 个逆序对数组](https://leetcode.cn/problems/k-inverse-pairs-array/)|定义f[i][j]为考虑使用数值 [1,i]，凑成逆序对数量恰好为j的数组个数。不优化的O(n^2k)复杂度十分好想，但是过不了要优化。加上前缀和优化：只与上一个i-1有关。|
 |||
+
 
 
 
