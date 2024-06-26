@@ -33,6 +33,9 @@
 |[1218. 最长定差子序列](https://leetcode.cn/problems/longest-arithmetic-subsequence-of-given-difference/)|dp[ai+diff]=dp[ai]+1|
 |[1027. 最长等差数列](https://leetcode.cn/problems/longest-arithmetic-subsequence/)|dp[ai+diff]=dp[ai]+1, 比上题多一维枚举diff|
 |[873. 最长的斐波那契子序列的长度](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/)|dp[i,j]表示以(i,j)结尾的fabonacci的 最长长度：dp[i][j]=max(dp[k][i]+1, 3)|
+|[446. 等差数列划分 II - 子序列](https://leetcode.cn/problems/arithmetic-slices-ii-subsequence/)||
+|[1048. 最长字符串链](https://leetcode.cn/problems/longest-string-chain/)|找最长字符串链。 <br> f[s] = max(res, f.get(s[:i] + s[i + 1:], 0))+ 1，枚举每一个位置缺失，转移过来。|
+|||
 
 ## 子矩形
 |||
