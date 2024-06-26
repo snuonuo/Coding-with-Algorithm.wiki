@@ -97,6 +97,7 @@
 |[923B - Producing Snow](https://codeforces.com/problemset/problem/923/B)|第i天造v[i]大小的雪人，第i天每个雪人融化t[i]大小，输出每天一共融化多少雪人体积? <br> 使用小根堆记录雪人大小，因为不方便修改堆里的元素，使用s维护堆里的雪人累计融化了多少，每次将剩余体积<=s+t[i]的弹出加到答案里，剩下的雪人每个对答案贡献t[i]。 后放入堆的时候要操作一下+s，表示前面的累计融化的s对后面才堆好的雪人不影响。|
 |[650A - Watchmen](https://codeforces.com/problemset/problem/650/A)|统计一堆点，有多少对欧氏距离=曼哈顿距离：就是沿坐标轴上的点对有多少对，使用hash表统计同一个x,y的点数；但是这里涉及重复统计的问题：要让每个点对x和y同时相等（就是在同一个位置）的点数减掉，因此要多加一个map统计每个位置重复的点对个数。|
 |[Permutation of Rows and Columns](https://codeforces.com/problemset/problem/1980/E)|有一个n*m的排列放置在n*m的矩阵中，一个a矩阵，一个b矩阵，问能不能通过交换一些行，交换一些列，使得a==b。 <br> 思维简单只有800，只要判断一下在a中在同行的元素是否在b中还是同行的，并且在a中在同列的元素是否在b中还是同列的即可。<br> 如何实现呢？ 使用map+set统计：将a和b中元素分别放到行和列作为key的map中；遍历一遍排列元素i，stx[posx1[i]].insert(posx2[i]),即表示所有在第一个矩阵中是posx1[i]的元素i在矩阵b中都得是posx2[i]，于是每个set stx[i]和sty[i]的元素个数都得是1，否则就是不能。|
+|[1862E - Kolya and Movie Theatre](https://codeforces.com/problemset/problem/1862/E)|给一个n长的数组a，给一个m,一个d。求f(b)=sum(b)-i*d的最大值。其中b是a的一个长度不超过m的子序列，i表示b的最后一个元素在a中的下标。 <br> 首先，想怎么贪心：因为b为空时答案是0，所以可以把负数去掉不考虑，于是变成一个全是正数的序列求不超过m的子序列b的sum，显然越长sum越大，并且相同sum下最后一个下标越靠前值越大。于是长度小于m时就ans=max(ans,sum(a1-ai)-i*d). 长度大于m就使用小根堆q来维护sum，越往后走只有sum变大（即枚举的ai>q.top()）才可能更新答案：ans=max(ans,sum(q)-i*d)|
 
 
 
