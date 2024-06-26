@@ -23,6 +23,17 @@
 |||
 
 
+## 特殊子序列
+
+与数值有关而不是像LIS那样与下标有关.
+
+|||
+|---|---|
+|[2501. 数组中最长的方波](https://leetcode.cn/problems/longest-square-streak-in-an-array/)|dp[ai*ai]=dp[ai]+1|
+|[1218. 最长定差子序列](https://leetcode.cn/problems/longest-arithmetic-subsequence-of-given-difference/)|dp[ai+diff]=dp[ai]+1|
+|[1027. 最长等差数列](https://leetcode.cn/problems/longest-arithmetic-subsequence/)|dp[ai+diff]=dp[ai]+1, 比上题多一维枚举diff|
+|[873. 最长的斐波那契子序列的长度](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/)|dp[i,j]表示以(i,j)结尾的fabonacci的 最长长度：dp[i][j]=max(dp[k][i]+1, 3)|
+
 ## 子矩形
 |||
 |---|---|
