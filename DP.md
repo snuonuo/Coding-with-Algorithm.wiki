@@ -22,6 +22,19 @@
 |[1277. 统计全为 1 的正方形子矩阵](https://leetcode.cn/problems/count-square-submatrices-with-all-ones/)|与上题一模一样|
 |||
 
+## 状态机DP
+|||
+|---|---|
+|[3196. 最大化子数组的总成本](https://leetcode.cn/problems/maximize-total-cost-of-alternating-subarrays/)||
+
+## 前缀后缀之间转移
+|||
+|---|---|
+|[2944. 购买水果需要的最少金币数](https://leetcode.cn/problems/minimum-number-of-coins-for-fruits/)|dp[i][0]表示不选i最小价格，dp[i][1]表示选i最小价格。转移的时候从[(i+1)//2, i-1]都可以转。|
+|[2140. 解决智力问题](https://leetcode.cn/problems/solving-questions-with-brainpower/)|j是i能影响到的位置,f[j] = max(f[j], f[i] + point)|
+|[983. 最低票价](https://leetcode.cn/problems/minimum-cost-for-tickets/)|dp(i) 来表示从第 i 天开始到一年的结束，我们需要花的钱|
+
+
 
 ## 特殊子序列
 
@@ -35,7 +48,7 @@
 |[873. 最长的斐波那契子序列的长度](https://leetcode.cn/problems/length-of-longest-fibonacci-subsequence/)|dp[i,j]表示以(i,j)结尾的fabonacci的 最长长度：dp[i][j]=max(dp[k][i]+1, 3)|
 |[446. 等差数列划分 II - 子序列](https://leetcode.cn/problems/arithmetic-slices-ii-subsequence/)|dp[i][d]表示尾项是ai，公差是d的最长等差子序列长度。dp[i][d]=dp[j][d]+1|
 |[1048. 最长字符串链](https://leetcode.cn/problems/longest-string-chain/)|找最长字符串链。 <br> f[s] = max(res, f.get(s[:i] + s[i + 1:], 0))+ 1，枚举每一个位置缺失，转移过来。|
-|[3098. 求出所有子序列的能量和](https://leetcode.cn/problems/find-the-sum-of-subsequence-powers/)||
+|[3098. 求出所有子序列的能量和](https://leetcode.cn/problems/find-the-sum-of-subsequence-powers/)|枚举最小差值d=aj-ai，前面dp找所有长度为m-1的差值大于d的子序列数量，后面dp找所有长度为m-1的差值大于等于d的子序列数量，方案数相乘。考虑的是最小的这个差值贡献了多少个答案。|
 
 ## 子矩形
 |||
