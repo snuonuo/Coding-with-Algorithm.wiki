@@ -26,13 +26,17 @@
 |||
 |---|---|
 |[3196. 最大化子数组的总成本](https://leetcode.cn/problems/maximize-total-cost-of-alternating-subarrays/)||
+|||
+|||
 
 ## 前缀后缀之间转移
 |||
 |---|---|
-|[2944. 购买水果需要的最少金币数](https://leetcode.cn/problems/minimum-number-of-coins-for-fruits/)|dp[i][0]表示不选i最小价格，dp[i][1]表示选i最小价格。转移的时候从[(i+1)//2, i-1]都可以转。|
+|[2944. 购买水果需要的最少金币数](https://leetcode.cn/problems/minimum-number-of-coins-for-fruits/)|可以状态机：p[i][0]表示不选i最小价格，dp[i][1]表示选i最小价格。转移的时候从[(i+1)//2, i-1]都可以转。<br> 也可以前后缀之间转移： prices[i - 1] += min(prices[i: i * 2 + 1])|
 |[2140. 解决智力问题](https://leetcode.cn/problems/solving-questions-with-brainpower/)|j是i能影响到的位置,f[j] = max(f[j], f[i] + point)|
-|[983. 最低票价](https://leetcode.cn/problems/minimum-cost-for-tickets/)|dp(i) 来表示从第 i 天开始到一年的结束，我们需要花的钱|
+|[983. 最低票价](https://leetcode.cn/problems/minimum-cost-for-tickets/)|dp(i) 来表示从第 i 天开始到一年的结束，我们需要花的钱。dp[i]=min(dp[i+day[j]]+cost[j]), 不需要旅行就直接跳过。|
+|||
+|||
 
 
 
