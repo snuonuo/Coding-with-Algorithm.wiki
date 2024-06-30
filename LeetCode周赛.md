@@ -1,5 +1,28 @@
 Welcome to the LeetCode wiki!
 
+##  [第 404 场周赛](https://leetcode.cn/contest/weekly-contest-404/)
+
+第三题：[100358. 找出有效子序列的最大长度 II](https://leetcode.cn/problems/find-the-maximum-length-of-valid-subsequence-ii/)
+
+多种做法的dp
+1. 线性dp（特殊子序列）：dp[i][j]表示最后一个数是j，前一个数是j的最长子序列长度，由于只与前一项相关(i+j)%k决定了这个子序列的每一项，只能从dp[j][i]转移过来：dp[i][j]=dp[j][i]+1. <br> 比赛的时候没有想清楚取模之后的值是什么情况，于是就用dp[i][j]表示尾项是i模数是j的最长子序列长度：预处理处理了所有能转移到dp[i][j]的状态。
+
+2. 其他的dp定义方式也是可以解决的。
+
+注意：(a+b)%k==c -> a%k+b%k==c -> 因此可以将nums中每一个数全部%k之后进行dp。
+
+第四题：[100318. 合并两棵树后的最小直径](https://leetcode.cn/contest/weekly-contest-404/problems/find-minimum-diameter-after-merging-two-trees/)
+
+给两棵树，现在要将两颗树用一条边连起来，求连起来之后的最小直径是多少？
+
+每一个颗树分别树dp求直径。连起来之后的最小值有几种情况：
+
+1. 有一棵树直径很大，另一棵树连过来之后，总的 直径还是原来那个
+
+2. 合并之后的直径分成三部分：第一棵树的直径的一半 + 第二颗树直径的一半 + 中间的连边1 （为什么是直径的一半呢？可以使用反证法）
+
+答案是（d1>d2）：(d1+1)//2+max(d1//2,(d2+1)//2+1)
+
 ## [第 403 场周赛](https://leetcode.cn/contest/weekly-contest-403/)
 
 第三题：[100337. 最大化子数组的总成本](https://leetcode.cn/problems/maximize-total-cost-of-alternating-subarrays/)
