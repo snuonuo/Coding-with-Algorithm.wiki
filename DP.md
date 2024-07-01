@@ -35,7 +35,10 @@
 |[2944. 购买水果需要的最少金币数](https://leetcode.cn/problems/minimum-number-of-coins-for-fruits/)|可以状态机：p[i][0]表示不选i最小价格，dp[i][1]表示选i最小价格。转移的时候从[(i+1)//2, i-1]都可以转。<br> 也可以前后缀之间转移： prices[i - 1] += min(prices[i: i * 2 + 1])|
 |[2140. 解决智力问题](https://leetcode.cn/problems/solving-questions-with-brainpower/)|j是i能影响到的位置,f[j] = max(f[j], f[i] + point)|
 |[983. 最低票价](https://leetcode.cn/problems/minimum-cost-for-tickets/)|dp(i) 来表示从第 i 天开始到一年的结束，我们需要花的钱。dp[i]=min(dp[i+day[j]]+cost[j]), 不需要旅行就直接跳过。|
+|[871. 最低加油次数](https://leetcode.cn/problems/minimum-number-of-refueling-stops/)|从第一个站到最后一个站，最少加多少次油，每个站可以加所有油也可以不加油，每走1耗油1. <br> dp[i][j]表示走到第i个站加了j次油最远能走到哪里，dp[i][j]=max(dp[i-1][j](前提是要能走到i dp[i-1][j]>station[i][0]), dp[i-1][j-1]+station[i][1]). 本质上是一个0-1背包问题。|
 |||
+|||
+
 
 |加一个简单的条件判断O(n^2)||
 |---|---|
