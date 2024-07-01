@@ -88,6 +88,7 @@
 |[C. Schedule Management](https://codeforces.com/contest/1701/problem/C)|给定n,m表示有n个工人要完成m个任务，给定a数组，ai表示第i个任务是a[i]这名工人擅长的，其他工人都不擅长；擅长的任务要1时间完成，不擅长的任务要2时间完成；求完成所有任务的最少时间。 二分答案：check的时候从头到尾遍历一遍，记录两个值：一个是剩余劳动时间a，一个是某些工人不能在答案时间内完成任务的总时间b，只要a>=b*2就说明答案合法。|
 |[E. Tracking Segments](https://codeforces.com/problemset/problem/1843/E)|给定 n和k，初始长度为n的数组全部是0，给定k个区间左右端点l, r; 给定m个操作，每个操作给定一个下标i，表示即将下标i的位置变成1； m个操作是顺序的，问最少操作多少次的时候可以使得k个区间中至少有一个是优美的（意味着区间中1的个数大于0的个数）| 二分答案，每次check的时候使用，统计一遍1的前缀和sum，然后再判断一遍每个区间的1的个数(sum[r]-sum[l-1])*2 > (r-l+1)的就好了。经典二分 |
 |[Final Boss](https://codeforces.com/problemset/problem/1985/F)|有n种攻击，每种攻击值为ai，冷却时间为ci，boss血为h。每秒可以使用所有不冷却的攻击进行攻击，问打死boss要多少秒？第一次出完sum(a)之后，剩余的血，将a和c绑定后按照c排序，二分答案，每次从时间短的地方往后枚举，mid时间内可以使用sum((mid/ci)*ai)，如果可以打死boss就是合法答案返回true否则返回false。|
+|[Wooden Toy Festival](https://codeforces.com/contest/1840/problem/D)|在数轴上建造三个加油站，使得所有点到它最近的加油站加油的距离的最大值最小。 <br> 使用二分法枚举答案，每次check答案mid分成三段：第一段: [a[1],a[1]+2*mid], 第二段: [a[1]+2*mid+1, a[1]+4*mid+1]，第三段: [a[1]+4*mid+2, a[1]+6*mid+2],判断第三段能不能覆盖到最后a[n]即可。（也可以前后缀，判断中间是否能覆盖：l>r||a[r]-a[l]<=2*mid）|
 
 ## 数据结构
 
