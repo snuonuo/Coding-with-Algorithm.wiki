@@ -36,7 +36,11 @@
 |[2140. 解决智力问题](https://leetcode.cn/problems/solving-questions-with-brainpower/)|j是i能影响到的位置,f[j] = max(f[j], f[i] + point)|
 |[983. 最低票价](https://leetcode.cn/problems/minimum-cost-for-tickets/)|dp(i) 来表示从第 i 天开始到一年的结束，我们需要花的钱。dp[i]=min(dp[i+day[j]]+cost[j]), 不需要旅行就直接跳过。|
 |||
-|||
+
+|加一个简单的条件判断O(n^2)||
+|---|---|
+|[2901. 最长相邻不相等子序列 II](https://leetcode.cn/problems/longest-unequal-adjacent-groups-subsequence-ii/)|dp[i]=dp[j]+1, 枚举j，并且判断合法（满足题目中的两个条件）|
+|[3144. 分割字符频率相等的最少子字符串](https://leetcode.cn/problems/minimum-substring-partition-of-equal-character-frequency/)|dp[i]=min(dp[j]+1),其中[j+1,i]是平衡字符串，关于平衡字符串怎么判断可以用字符种类len(cnt)*max_cnt==(i-j+1)|
 
 
 
