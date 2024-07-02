@@ -36,8 +36,8 @@
 |[2140. 解决智力问题](https://leetcode.cn/problems/solving-questions-with-brainpower/)|j是i能影响到的位置,f[j] = max(f[j], f[i] + point)|
 |[983. 最低票价](https://leetcode.cn/problems/minimum-cost-for-tickets/)|dp(i) 来表示从第 i 天开始到一年的结束，我们需要花的钱。dp[i]=min(dp[i+day[j]]+cost[j]), 不需要旅行就直接跳过。|
 |[871. 最低加油次数](https://leetcode.cn/problems/minimum-number-of-refueling-stops/)|从第一个站到最后一个站，最少加多少次油，每个站可以加所有油也可以不加油，每走1耗油1. <br> dp[i][j]表示走到第i个站加了j次油最远能走到哪里，dp[i][j]=max(dp[i-1][j](前提是要能走到i dp[i-1][j]>station[i][0]), dp[i-1][j-1]+station[i][1]). 本质上是一个0-1背包问题。|
-|||
-|||
+|[2896. 执行操作使两个字符串相等](https://leetcode.cn/problems/apply-operations-to-make-two-strings-equal/)|将s变成s2的最小代价，1. 将s1[i]和s1[i+1]翻转代价为1；2. 将s1[i]和s1[j]翻转代价为x. <br> 不能贪心，因为会受后面操作的影响。 <br> dfs(i,j,pre_rev)表示第i个位置，前面反转了j次，上一个位置是否翻转。每次可以有三种情况：1. dfs(i-1, j+1, False)+x 2. dfs(i-1,j, True)+1 3. dfs(i-1,j-1,False) . <br> 退出条件是到了最后位置还有剩余操作情况。或者前一个位置反转了并且相等了，这个位置就不用翻转了直接下一个位置。|
+|[2167. 移除所有载有违禁货物车厢所需的最少时间](https://leetcode.cn/problems/minimum-time-to-remove-all-cars-containing-illegal-goods/)|从头或者从尾移除代价是1，直接从中间移出代价是2，问移除所有有问题车厢的最小代价是多少？ <br> 前后缀分解，分别求最小代价再合并。<br> dp[i]表示前i个问题车厢移出后的最小代价, dp[i]=min(dp[i-1]+2, i+1) ,没问题就直接跳过。|
 
 
 |加一个简单的条件判断O(n^2)||
