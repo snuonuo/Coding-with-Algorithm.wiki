@@ -1,5 +1,61 @@
 Welcome to the LeetCode wiki!
 
+## [第 405 场周赛](https://leetcode.cn/contest/weekly-contest-405/)
+
+第四题：[3213. 最小代价构造字符串](https://leetcode.cn/problems/construct-string-with-minimum-cost/)
+
+给定target字符串，给定words和costs。组成target的最小cost.
+
+一个最朴素的做法是使用dp. target[i-len(words[j]):i]==word[j]: dp[i]=min(dp[i-len(words[j]))+cost[j])， 枚举每个Word并且字符串比较复杂度过高，考虑优化。
+
+方法一：使用字符串hash进行优化：省掉了字符串对比的时间。并且按照长度将字符串哈希值进行分类，枚举转移的时候可以直接写。
+
+```
+
+class Solution:
+    def minimumCost(self, target: str, words: List[str], costs: List[int]) -> int:
+        n = len(target)
+        # 多项式字符串哈希（方便计算子串哈希值）
+        # 哈希函数 hash(s) = s[0] * BASE^(n-1) + s[1] * BASE^(n-2) + ... + s[n-2] * BASE + s[n-1]
+        MOD = 1_070_777_777
+        BASE = randint(8 * 10 ** 8, 9 * 10 ** 8)  # 随机 BASE，防止 hack
+        pow_base = [1] + [0] * n  # pow_base[i] = BASE^i
+        pre_hash = [0] * (n + 1)  # 前缀哈希值 pre_hash[i] = hash(s[:i])
+        for i, b in enumerate(target):
+            pow_base[i + 1] = pow_base[i] * BASE % MOD
+            pre_hash[i + 1] = (pre_hash[i] * BASE + ord(b)) % MOD  # 秦九韶算法计算多项式哈希
+
+        # 每个 words[i] 的哈希值 -> 最小成本
+        min_cost = defaultdict(lambda: inf)
+        for w, c in zip(words, costs):
+            h = 0
+            for b in w:
+                h = (h * BASE + ord(b)) % MOD
+            min_cost[h] = min(min_cost[h], c)
+
+        # 有 O(√L) 个不同的长度
+        sorted_lens = sorted(set(map(len, words)))
+
+        f = [0] + [inf] * n
+        for i in range(1, n + 1):
+            for sz in sorted_lens:
+                if sz > i:
+                    break
+                # 计算子串 target[i-sz:i] 的哈希值（计算方法类似前缀和）
+                sub_hash = (pre_hash[i] - pre_hash[i - sz] * pow_base[sz]) % MOD
+                # 手写 min，避免超时
+                res = f[i - sz] + min_cost[sub_hash]
+                if res < f[i]:
+                    f[i] = res
+        return -1 if f[n] == inf else f[n]
+
+```
+
+
+
+## [第 134 场双周赛](https://leetcode.cn/contest/biweekly-contest-134/)
+
+
 ##  [第 404 场周赛](https://leetcode.cn/contest/weekly-contest-404/)
 
 第三题：[100358. 找出有效子序列的最大长度 II](https://leetcode.cn/problems/find-the-maximum-length-of-valid-subsequence-ii/)
