@@ -31,8 +31,18 @@
 
 ## 划分型DP
 
-|||
+
+|能否划分||
 |---|---|
+|[2369. 检查数组是否存在有效划分](https://leetcode.cn/problems/check-if-there-is-a-valid-partition-for-the-array/)|数组每一段都必须满足一定的条件，满足条件了就可以作为一段切分出来。|
+|[139. 单词拆分](https://leetcode.cn/problems/word-break/)|s是否由wordsDict中的单词组成，如果是就可以转移过来没有成本。如果没有能转移的就说明f[i]=f[i-1]+1|
+|||
+
+
+|划分最优值||
+|---|---|
+|[132. 分割回文串 II](https://leetcode.cn/problems/palindrome-partitioning-ii/)|将s划分成很多段回文串，使得划分的段数最少。如果能划分就可以成为一段，不能划分就是inf。|
+|[2707. 字符串中的额外字符](https://leetcode.cn/problems/extra-characters-in-a-string/)|与单词拆分差不多的转移方式，就是某个位置不要的时候就+1，要不然就从前面合适的 地方转移过来。|
 |||
 |||
 
