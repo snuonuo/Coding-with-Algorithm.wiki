@@ -1,5 +1,33 @@
 Welcome to the LeetCode wiki!
 
+## [第 406 场周赛](https://leetcode.cn/contest/weekly-contest-406/)
+
+第四题：[100367. 切蛋糕的最小总开销 II](https://leetcode.cn/problems/minimum-cost-for-cutting-cake-ii/)
+
+第三题是一个小数据范围，随便记忆化搜索或者dp都可以搞定：dfs(l,r,u,d)表示枚举一个小方块上下左右边界最小的切割代价。
+
+第四题考虑一个O(2^max(m,n))的dp做法：dfs(i,j,ph,pv)表示使用了h[i]和v[j]的最小切割代价，每次枚举使用横切还是竖切，每次竖切之后后面的横切都要多使用一次，同样每次使用横切之后后面的竖切都要多使用一次（中间砍断了，h[i]在左右两边都要再使用一次）。当时比赛的时候就先到这里了，是超时的。
+其实可以直接贪心，每次只用考虑最大的那一刀（无论是横着的还是竖着的），这样就变成了O(n+m)的双指针做法，可以轻松通过。
+
+```
+class Solution:
+    def minimumCost(self, m: int, n: int, horizontalCut: List[int], verticalCut: List[int]) -> int:
+        horizontalCut.sort(reverse=True)
+        verticalCut.sort(reverse=True)
+        ans = i = j = 0
+        while i < m - 1 or j < n - 1:
+            if j == n - 1 or i < m - 1 and horizontalCut[i] > verticalCut[j]:
+                ans += horizontalCut[i] * (j + 1)  # 横切
+                i += 1
+            else:
+                ans += verticalCut[j] * (i + 1)  # 竖切
+                j += 1
+        return ans
+
+
+
+```
+
 ## [第 405 场周赛](https://leetcode.cn/contest/weekly-contest-405/)
 
 第四题：[3213. 最小代价构造字符串](https://leetcode.cn/problems/construct-string-with-minimum-cost/)
