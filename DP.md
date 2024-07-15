@@ -43,7 +43,9 @@
 |---|---|
 |[132. 分割回文串 II](https://leetcode.cn/problems/palindrome-partitioning-ii/)|将s划分成很多段回文串，使得划分的段数最少。如果能划分就可以成为一段，不能划分就是inf。|
 |[2707. 字符串中的额外字符](https://leetcode.cn/problems/extra-characters-in-a-string/)|与单词拆分差不多的转移方式，就是某个位置不要的时候就+1，要不然就从前面合适的 地方转移过来。|
-|||
+|[2767. 将字符串分割为最少的美丽子字符串](https://leetcode.cn/problems/partition-string-into-minimum-beautiful-substrings/)|跟回文差不多，判断的条件不一样。|
+|[91. 解码方法](https://leetcode.cn/problems/decode-ways/)|f[i]表示以i结尾的方案数，判断合法方案合法就可以转移。|
+|[639. 解码方法 II](https://leetcode.cn/problems/decode-ways-ii/)|与上题同，就是check合法转移的时候比较麻烦，可以参考提交的函数check的方法。|
 |||
 
 
